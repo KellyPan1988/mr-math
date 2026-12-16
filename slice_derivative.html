@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Mr. Math · 导数 3D 解构（原型参考）</title>
+<style>
+  body{margin:0;font-family:sans-serif;background:#0B1026;color:#EAF2FF;overflow:hidden;}
+  #hud{position:absolute;top:12px;left:12px;background:rgba(18,26,58,.8);padding:12px 14px;border-radius:10px;font-size:14px;line-height:1.6;max-width:300px;}
+  #hud b{color:#5DCAA5;}
+  input[type=range]{width:100%;}
+  .note{position:absolute;bottom:10px;left:12px;font-size:11px;color:#8aa;opacity:.7;}
+</style>
+</head>
+<body>
+<div id="hud">
+  <div><b>导数 = 切线斜率</b>（3D 解构原型）</div>
+  <div>拖动滑块移动动点 x：</div>
+  <input id="slider" type="range" min="-3" max="3" step="0.01" value="1" />
+  <div>f(x) = x²</div>
+  <div>当前 x = <span id="xv">1.00</span></div>
+  <div>瞬时斜率 f'(x)=2x = <span id="sv">2.00</span></div>
+</div>
+<div class="note">此为早期 3D 探针，已降级为"未来 3D 场景原型参考"，非当前产品形态。当前产品见 index.html。</div>
+
+<script type="importmap">
+{ "imports": { "three": "https://unpkg.com/three@0.160.0/build/three.module.js" } }
+</script>
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'https://unpkg.com/three@0.160.0/examples/jsm/controls/OrbitControls.js';
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x0B1026);
+const cam = new THREE.PerspectiveCamera(55, innerWidth/innerHeight, 0.1, 100);
+cam.position.set(6,5,8);
+const renderer = new THREE.WebGLRenderer({antialias:true});
+renderer.setSize(innerWidth, innerHeight);
+document.body.appendChild(renderer.domElement);
+const controls = new OrbitControls(cam, renderer.domElement);
+controls.target.set(0,1,0);
+
+// 坐标轴
+const axes = new THREE.AxesHelper(4); scene.add(axes);
+// 地面网格
+const grid = new THREE.GridHelper(10,10,0x1f2a52,0x16203f); scene.add(grid);
+
+// 函数曲线 f(x)=x^2 （沿 z 拉成 3D 带）
+const pts=[]; const tang=[];
+for(let x=-3;x<=3;x+=0.05){ pts.push(new THREE.Vector3(x, x*x, 0)); }
+const curve = new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts),
+  new THREE.LineBasicMaterial({color:0x4f46e5})); scene.add(curve);
+
+// 动点 + 切线
+const dot = new THREE.Mesh(new THREE.SphereGeometry(0.12,16,16),
+  new THREE.MeshBasicMaterial({color:0xEF9F27})); scene.add(dot);
+const tanLine = new THREE.Line(new THREE.BufferGeometry().setFromPoints(
+  [new THREE.Vector3(-1,0,0), new THREE.Vector3(1,0,0)]),
+  new THREE.LineBasicMaterial({color:0x5DCAA5})); scene.add(tanLine);
+
+function update(x){
+  const y = x*x;
+  dot.position.set(x,y,0);
+  const slope = 2*x;            // f'(x)=2x
+  const len = 1.2;
+  tanLine.geometry.setFromPoints([
+    new THREE.Vector3(x - len, y - slope*len, 0),
+    new THREE.Vector3(x + len, y + slope*len, 0)
+  ]);
+  document.getElementById('xv').textContent = x.toFixed(2);
+  document.getElementById('sv').textContent = slope.toFixed(2);
+}
+const slider = document.getElementById('slider');
+slider.addEventListener('input', ()=>update(parseFloat(slider.value)));
+update(1);
+
+addEventListener('resize', ()=>{
+  cam.aspect = innerWidth/innerHeight; cam.updateProjectionMatrix();
+  renderer.setSize(innerWidth, innerHeight);
+});
+function loop(){ controls.update(); renderer.render(scene,cam); requestAnimationFrame(loop); }
+loop();
+</script>
+</body>
+</html>

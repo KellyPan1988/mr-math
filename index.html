@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Mr. Math · 数学先生</title>
+<style>
+  :root{
+    --bg:#f7f8fc; --panel:#ffffff; --ink:#1f2937; --muted:#6b7280;
+    --indigo:#4f46e5; --indigo-soft:#eef2ff; --teal:#0f766e; --teal-soft:#ecfdf5;
+    --amber:#ef9f27; --line:#e5e7eb; --shadow:0 1px 3px rgba(16,24,40,.06),0 8px 24px rgba(16,24,40,.05);
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;height:100%;}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    background:var(--bg);color:var(--ink);line-height:1.7;}
+  header{position:sticky;top:0;z-index:10;display:flex;align-items:center;gap:12px;
+    padding:12px 18px;background:rgba(255,255,255,.85);backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line);}
+  header .logo{font-weight:800;font-size:18px;color:var(--indigo);letter-spacing:.5px;}
+  header .logo small{color:var(--muted);font-weight:600;font-size:12px;margin-left:6px;}
+  .spacer{flex:1;}
+  .lang-btn{border:1px solid var(--indigo);background:#fff;color:var(--indigo);
+    border-radius:999px;padding:6px 14px;font-weight:700;cursor:pointer;font-size:14px;}
+  .lang-btn:hover{background:var(--indigo-soft);}
+
+  .levels{display:flex;flex-wrap:wrap;gap:8px;}
+  .filterbar{display:flex;align-items:center;gap:10px;padding:10px 18px 2px;flex-wrap:wrap;}
+  .bar-label{font-size:12px;font-weight:800;color:var(--muted);white-space:nowrap;letter-spacing:.5px;}
+  .bar-label.lens{color:#be185d;}
+  .bar-label.course{color:#0f766e;}
+  .lv{padding:5px 12px;border-radius:999px;border:1px solid var(--line);background:#fff;
+    color:var(--muted);font-size:13px;cursor:pointer;font-weight:600;}
+  .lv.active{background:var(--indigo);color:#fff;border-color:var(--indigo);}
+
+  .layout{display:flex;align-items:flex-start;min-height:calc(100% - 120px);}
+  nav{width:240px;flex:0 0 240px;padding:12px 10px 40px;border-right:1px solid var(--line);
+    background:#fff;position:sticky;top:64px;align-self:flex-start;max-height:calc(100vh - 64px);overflow:auto;}
+  .nav-item{padding:10px 12px;border-radius:10px;cursor:pointer;margin-bottom:6px;border:1px solid transparent;}
+  .nav-item:hover{background:var(--indigo-soft);}
+  .nav-item.active{background:var(--indigo-soft);border-color:var(--indigo);}
+  .nav-item .t{font-weight:700;font-size:15px;}
+  .nav-item .tags{margin-top:5px;display:flex;flex-wrap:wrap;gap:5px;}
+  .tag{font-size:11px;padding:2px 8px;border-radius:6px;background:#f1f5f9;color:var(--muted);}
+  .tag.subj{background:var(--teal-soft);color:var(--teal);}
+  .nav-item.dim{opacity:.4;}
+  .nav-item .lensdot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-left:7px;vertical-align:middle;}
+  .filterhint{font-size:12px;color:var(--muted);padding:2px 18px 6px;line-height:1.5;}
+
+  main{flex:1;padding:18px 26px 60px;max-width:880px;}
+  .concept-head{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;}
+  .concept-head h1{margin:0;font-size:26px;}
+  .concept-head .subj{color:var(--teal);font-weight:700;}
+  .summary{margin:14px 0;padding:14px 16px;background:var(--teal-soft);border-left:4px solid var(--teal);
+    border-radius:8px;color:#0b3b34;font-size:15.5px;}
+  .diagram{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px;margin:14px 0;
+    box-shadow:var(--shadow);text-align:center;}
+  .diagram svg{max-width:100%;height:auto;}
+
+  .tabs{display:flex;flex-wrap:wrap;gap:6px;margin:18px 0 6px;border-bottom:1px solid var(--line);}
+  .tab{padding:8px 12px;cursor:pointer;font-weight:600;color:var(--muted);border-bottom:2px solid transparent;font-size:14px;}
+  .tab:hover{color:var(--indigo);}
+  .tab.active{color:var(--indigo);border-bottom-color:var(--indigo);}
+  .panel{background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px 20px;
+    box-shadow:var(--shadow);margin-top:10px;font-size:15.5px;}
+  .panel h3{margin:0 0 10px;font-size:16px;color:var(--indigo);}
+  .panel .note{margin-top:12px;padding:10px 12px;background:#fff8ec;border-left:3px solid var(--amber);
+    border-radius:6px;color:#7a4d05;font-size:14px;}
+  .ex,.rw{margin-bottom:14px;padding-bottom:12px;border-bottom:1px dashed var(--line);}
+  .ex:last-child,.rw:last-child{border-bottom:none;margin-bottom:0;padding-bottom:0;}
+  .ex .q,.rw .ind{font-weight:700;}
+  .ex .a{color:#374151;margin-top:4px;}
+  .rw .ind{color:var(--teal);}
+  .empty{color:var(--muted);padding:40px;text-align:center;}
+
+  @media(max-width:760px){
+    nav{position:static;width:100%;flex:none;border-right:none;border-bottom:1px solid var(--line);max-height:none;}
+    .layout{flex-direction:column;}
+    main{padding:16px;}
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">Mr. Math <small>数学先生 · 系统讲解教练</small></div>
+  <div class="spacer"></div>
+  <button class="lang-btn" id="langBtn" onclick="toggleLang()">EN</button>
+</header>
+
+<div class="filterbar"><span class="bar-label">学段</span><div class="levels" id="levels"></div></div>
+<div class="filterbar"><span class="bar-label">科目</span><div class="levels" id="subjects"></div></div>
+<div class="filterbar"><span class="bar-label course">课程</span><div class="levels" id="courses"></div></div>
+<div class="filterbar"><span class="bar-label lens">行业透镜</span><div class="levels" id="lens"></div></div>
+<div class="filterhint" id="lensHint"></div>
+
+<div class="layout">
+  <nav id="nav"></nav>
+  <main id="main">
+    <div class="empty" id="empty">请选择左侧概念开始学习</div>
+  </main>
+</div>
+
+<script src="content/concepts.js"></script>
+<script src="content/user-concepts.js"></script>
+<script src="content/courses-linalg.js"></script>
+<script src="content/courses-prob.js"></script>
+<script src="content/courses-calculus.js"></script>
+<script src="content/courses-rest.js"></script>
+<script src="content/courses-complexana.js"></script>
+<script src="content/courses-diffgeom.js"></script>
+<script src="content/courses-funcana.js"></script>
+<script src="content/courses-info.js"></script>
+<script src="content/courses-optim.js"></script>
+<script src="content/courses-realana.js"></script>
+<script src="content/courses-numerical.js"></script>
+<script>
+  let lang = "zh";
+  let activeLevel = "all";
+  let activeSubject = "all";
+  let activeCourse = "all";
+  let activeLens = "all";
+  let activeId = null;
+
+  const L = window.MRMATH_LEVELS;
+  const D = window.MRMATH_DIAGRAMS;
+  let C = (window.MRMATH_CONCEPTS || []).slice();
+  if(window.MRMATH_USER_CONCEPTS && Array.isArray(window.MRMATH_USER_CONCEPTS)){
+    C = C.concat(window.MRMATH_USER_CONCEPTS);
+  }
+  const S = window.MRMATH_SUBJECTS;
+  const LE = window.MRMATH_LENSES;
+  const CO = window.MRMATH_COURSES || [];
+
+  // 取双语字段
+  function t(obj, field){ return obj[field + "_" + lang]; }
+  function levelLabel(id){ const l = L.find(x=>x.id===id); return l ? t(l,"label") : id; }
+
+  // 标签页定义（9 步讲解骨架）
+  const TABS = [
+    {key:"core",      zh:"内核",       en:"Kernel"},
+    {key:"pro",       zh:"专业描述",   en:"Formal"},
+    {key:"analogy",   zh:"生活类比",   en:"Analogy"},
+    {key:"derivation",zh:"推导",       en:"Derivation"},
+    {key:"examples",  zh:"例题",       en:"Examples"},
+    {key:"boundary",  zh:"边界/反例",  en:"Boundary"},
+    {key:"feynman",   zh:"费曼自测",   en:"Feynman"},
+    {key:"realWorld", zh:"实际应用",   en:"Applications"},
+    {key:"review",    zh:"间隔复习",   en:"Review"},
+    {key:"interactive",zh:"互动探索",   en:"Explore"}
+  ];
+  let activeTab = "core";
+
+  // 计数：在当前“其它筛选”下，某一层取某值时会命中多少概念（用于显示联动）
+  // 学段 / 科目 的计数只反映「学段+科目」联动（行业透镜不再过滤导航，故不计入）；
+  // 行业透镜的计数反映「在当前学段+科目下，有多少概念含该行业案例」。
+  function matchCount(ov){
+    const lv = (ov && ov.level)  ? ov.level  : activeLevel;
+    const sj = (ov && ov.subject)? ov.subject: activeSubject;
+    const co = (ov && ov.course)? ov.course: activeCourse;
+    const ln = (ov && ov.lens)   ? ov.lens   : null;
+    return C.filter(c=>
+      (lv==="all"  || c.level.includes(lv)) &&
+      (sj==="all"  || c.subjectId===sj) &&
+      (co==="all"  || c.courseId===co) &&
+      (ln===null   || ln==="all" || (c.lenses||[]).includes(ln))
+    ).length;
+  }
+
+  function mkChip(id, text, active, color, count, onSelect){
+    const b = document.createElement("button");
+    b.className = "lv" + (active ? " active":"");
+    b.textContent = text + (count!==undefined && count!==null ? "  "+count : "");
+    if(color && !active){ b.style.borderColor = color; b.style.color = color; }
+    if(color && active){ b.style.background = color; b.style.borderColor = color; b.style.color = "#fff"; }
+    b.onclick = onSelect;
+    return b;
+  }
+
+  function renderLevels(){
+    const box = document.getElementById("levels");
+    box.innerHTML = "";
+    L.forEach(lv=>{
+      box.appendChild(mkChip(lv.id, t(lv,"label"), lv.id===activeLevel, null, matchCount({level:lv.id}),
+        ()=>{ activeLevel = lv.id; renderLevels(); renderNav(); }));
+    });
+  }
+
+  function renderSubjects(){
+    const box = document.getElementById("subjects");
+    box.innerHTML = "";
+    box.appendChild(mkChip("all", (lang==="zh"?"全部科目":"All subjects"), activeSubject==="all", null, matchCount({subject:"all"}),
+      ()=>{ activeSubject="all"; activeCourse="all"; renderSubjects(); renderCourses(); renderNav(); }));
+    S.forEach(s=>{
+      box.appendChild(mkChip(s.id, t(s,"label"), activeSubject===s.id, s.color, matchCount({subject:s.id}),
+        ()=>{ activeSubject=s.id; activeCourse="all"; renderSubjects(); renderCourses(); renderNav(); }));
+    });
+  }
+
+  function courseLabel(id){ const c = CO.find(x=>x.id===id); return c ? t(c,"label") : id; }
+
+  // 课程栏：随所选科目联动——选了某科目只显示该域的课程；选“全部科目”显示全部课程
+  function renderCourses(){
+    const box = document.getElementById("courses");
+    box.innerHTML = "";
+    const list = (activeSubject==="all") ? CO : CO.filter(c=>c.subjectId===activeSubject);
+    box.appendChild(mkChip("all", (lang==="zh"?"全部课程":"All courses"), activeCourse==="all", null, matchCount({course:"all"}),
+      ()=>{ activeCourse="all"; renderCourses(); renderNav(); }));
+    list.forEach(c=>{
+      const sc = subjectColor(c.subjectId);
+      box.appendChild(mkChip(c.id, t(c,"label"), activeCourse===c.id, sc, matchCount({course:c.id}),
+        ()=>{ activeCourse=c.id; renderCourses(); renderNav(); }));
+    });
+  }
+
+  function renderLens(){
+    const box = document.getElementById("lens");
+    box.innerHTML = "";
+    box.appendChild(mkChip("all", (lang==="zh"?"全部行业":"All industries"), activeLens==="all", null, matchCount({lens:"all"}),
+      ()=>{ activeLens="all"; renderLens(); renderNav(); }));
+    LE.forEach(l=>{
+      box.appendChild(mkChip(l.id, t(l,"label"), activeLens===l.id, l.color, matchCount({lens:l.id}),
+        ()=>{ activeLens=l.id; renderLens(); renderNav(); }));
+    });
+    document.getElementById("lensHint").textContent = (lang==="zh"
+      ? "提示：选「全部行业」= 最全数据（看全部应用）；选某行业不会隐藏概念，只在打开概念的「实际应用」里显示该行业案例，并给相关概念打点。"
+      : "Tip: 'All industries' = the fullest data (all applications). Picking one industry never hides a concept — it only filters that concept's 'Applications' tab and dots the related ones.");
+  }
+
+  function lensLabel(id){ const l = LE.find(x=>x.id===id); return l ? t(l,"label") : id; }
+
+  function filteredConcepts(){
+    // 导航按「学段 + 科目 + 课程」筛选；行业透镜不隐藏概念，只影响「实际应用」页签（见 tabContent）。
+    let list = C;
+    if(activeSubject!=="all") list = list.filter(c=>c.subjectId===activeSubject);
+    if(activeCourse!=="all")  list = list.filter(c=>c.courseId===activeCourse);
+    if(activeLevel!=="all") list = list.filter(c=>c.level.includes(activeLevel));
+    return list;
+  }
+
+  function subjectColor(id){
+    const s = S.find(x=>x.id===id);
+    return s ? s.color : "#0f766e";
+  }
+
+  function renderNav(){
+    const nav = document.getElementById("nav");
+    nav.innerHTML = "";
+    const list = filteredConcepts();
+    if(list.length===0){
+      const parts = [];
+      if(activeLevel!=="all"){ const lv=L.find(x=>x.id===activeLevel); parts.push(lv?t(lv,"label"):activeLevel); }
+      if(activeSubject!=="all"){ const s=S.find(x=>x.id===activeSubject); parts.push(s?t(s,"label"):activeSubject); }
+      if(activeCourse!=="all"){ parts.push(courseLabel(activeCourse)); }
+      nav.innerHTML = '<div class="empty">当前组合（'+parts.join(" · ")+'）下暂无内容<br>试试放宽某一层筛选</div>';
+      return;
+    }
+    const lensActive = activeLens!=="all";
+    const lensCol = (LE.find(x=>x.id===activeLens) || {}).color || "var(--amber)";
+    list.forEach(c=>{
+      const hasLens = lensActive && (c.lenses||[]).includes(activeLens);
+      const d = document.createElement("div");
+      d.className = "nav-item" + (c.id===activeId ? " active":"") + (lensActive && !hasLens ? " dim":"");
+      const tags = c.level.map(id=>`<span class="tag">${levelLabel(id)}</span>`).join("");
+      const sc = subjectColor(c.subjectId);
+      const co = (CO.find(x=>x.id===c.courseId)||{});
+      const coCol = subjectColor(co.subjectId);
+      const dot = hasLens ? `<span class="lensdot" style="background:${lensCol}"></span>` : "";
+      d.innerHTML = `<div class="t">${t(c,"title")}${dot}</div>
+        <div class="tags"><span class="tag subj" style="background:${sc}22;color:${sc}">${t(c,"subject")}</span><span class="tag" style="background:${coCol}1a;color:${coCol}">${courseLabel(c.courseId)}</span>${tags}</div>`;
+      d.onclick = ()=>{ activeId = c.id; activeTab="core"; renderNav(); renderMain(); };
+      nav.appendChild(d);
+    });
+    if(!list.find(c=>c.id===activeId) && list.length){ activeId = list[0].id; }
+  }
+
+  function tabContent(c, key){
+    if(key==="core")       return `<h3>${lang==="zh"?"内核（一句话讲清它在做什么）":"Kernel (what it really does)"}</h3><p>${t(c,"core")}</p>`;
+    if(key==="pro")        return `<h3>${lang==="zh"?"专业描述":"Formal description"}</h3><p>${t(c,"pro")}</p>`;
+    if(key==="analogy")    return `<h3>${lang==="zh"?"生活化类比":"Everyday analogy"}</h3><p>${t(c,"analogy")}</p>
+                                    <div class="note"><strong>${lang==="zh"?"⚠ 类比失效点":"⚠ Where the analogy breaks"}：</strong>${t(c,"analogyLimit")}</div>`;
+    if(key==="derivation") return `<h3>${lang==="zh"?"推导 / 证明":"Derivation"}</h3><p>${t(c,"derivation")}</p>`;
+    if(key==="examples"){
+      const ex = (c.examples||[]).map(e=>`<div class="ex"><div class="q">Q. ${e["q_"+lang]}</div><div class="a">A. ${e["a_"+lang]}</div></div>`).join("");
+      return `<h3>${lang==="zh"?"梯度例题":"Examples"}</h3>${ex}`;
+    }
+    if(key==="boundary")   return `<h3>${lang==="zh"?"边界 / 反例":"Boundary / counterexample"}</h3><p>${t(c,"boundary")}</p>`;
+    if(key==="feynman")    return `<h3>${lang==="zh"?"费曼自测（讲清内核才算懂）":"Feynman self-check"}</h3><p>${t(c,"feynman")}</p>`;
+    if(key==="realWorld"){
+      let items = (c.realWorld||[]).slice();
+      let note = "";
+      if(activeLens!=="all"){
+        const keep = items.filter(r=>r.lens===activeLens);
+        note = `<div class="note"><strong>${lang==="zh"?"行业透镜":"Industry lens"}：</strong>${lang==="zh"?"仅显示「":"Showing only \""}${lensLabel(activeLens)}${lang==="zh"?"」相关应用":"\" applications"}（${keep.length}/${items.length}）</div>`;
+        items = keep;
+      }
+      if(items.length===0){
+        return `<h3>${lang==="zh"?"实际应用（学了能用在哪）":"Real-world applications"}</h3><div class="empty">${lang==="zh"?"该概念暂无此行业的案例":"No cases for this industry"}</div>`;
+      }
+      const rw = items.map(r=>`<div class="rw"><div class="ind">▸ ${r["industry_"+lang]} — ${r["scene_"+lang]}</div><div class="a">${r["why_"+lang]}</div></div>`).join("");
+      return `<h3>${lang==="zh"?"实际应用（学了能用在哪）":"Real-world applications"}</h3>${note}${rw}`;
+    }
+    if(key==="review")     return `<h3>${lang==="zh"?"间隔复习计划":"Spaced review plan"}</h3><p>${t(c,"review")}</p>`;
+    if(key==="interactive"){
+      const it = c.interactive;
+      if(!it) return `<h3>${lang==="zh"?"互动探索":"Explore"}</h3><div class="empty">${lang==="zh"?"该概念暂未配置互动组件":"No interactive widget for this concept"}</div>`;
+      const prompt = (lang==="zh"? it.prompt_zh : it.prompt_en) || "";
+      return `<h3>${lang==="zh"?"互动探索（亲手拖动 / 点击）":"Explore (drag / click)"}</h3>
+        <div class="note">${prompt}</div>
+        <div class="diagram" id="iw"></div>`;
+    }
+    return "";
+  }
+
+  function renderMain(){
+    const main = document.getElementById("main");
+    const c = C.find(x=>x.id===activeId);
+    if(!c){ main.innerHTML = '<div class="empty">请选择左侧概念开始学习</div>'; return; }
+    const tabBtns = TABS.map(tb=>`<div class="tab ${tb.key===activeTab?"active":""}" onclick="selectTab('${tb.key}')">${tb[lang]}</div>`).join("");
+    main.innerHTML = `
+      <div class="concept-head">
+        <h1>${t(c,"title")}</h1>
+        <span class="subj">${t(c,"subject")}</span>
+        <span class="subj" style="background:#ecfdf5;color:#0f766e">${courseLabel(c.courseId)}</span>
+      </div>
+      <div class="summary">${t(c,"core")}</div>
+      <div class="diagram">${D[c.diagram][lang]}</div>
+      <div class="tabs">${tabBtns}</div>
+      <div class="panel" id="panel">${tabContent(c, activeTab)}</div>
+    `;
+    if(activeTab==="interactive" && c.interactive && WIDGETS[c.interactive.type]){
+      WIDGETS[c.interactive.type](document.getElementById("iw"), c.interactive.params||{}, lang);
+    }
+  }
+
+  function selectTab(key){ activeTab = key; renderMain(); }
+
+  function toggleLang(){
+    lang = (lang==="zh") ? "en" : "zh";
+    document.getElementById("langBtn").textContent = (lang==="zh") ? "EN" : "中文";
+    document.documentElement.lang = lang;
+    renderLevels(); renderSubjects(); renderCourses(); renderLens(); renderNav(); renderMain();
+  }
+
+  /* ===================== 互动组件系统 =====================
+     每个概念可带 interactive:{type, prompt_zh, prompt_en, params}
+     type 对应下面 WIDGETS 里的一个渲染器；渲染器只认 params，
+     所以小白加概念时“选类型 + 填几个参数”即可，无需写交互代码。
+     交互一律用 pointer 事件（鼠标 / 触屏通用）。 */
+  function svgPt(svg, e){
+    const r = svg.getBoundingClientRect();
+    const vb = svg.viewBox.baseVal;
+    return { x:(e.clientX-r.left)/r.width*vb.width, y:(e.clientY-r.top)/r.height*vb.height };
+  }
+  function svgDrag(svg, onMove){
+    let drag=false;
+    svg.addEventListener('pointerdown', e=>{ drag=true; try{ svg.setPointerCapture(e.pointerId); }catch(_){} onMove(svgPt(svg,e)); });
+    svg.addEventListener('pointermove', e=>{ if(drag) onMove(svgPt(svg,e)); });
+    const stop=()=>{ drag=false; };
+    svg.addEventListener('pointerup', stop);
+    svg.addEventListener('pointercancel', stop);
+  }
+
+  const WIDGETS = {
+    // 拖动 x，看曲线上的 y（可设目标线）—— 理解函数 / 解方程
+    functionPlot(root, p, lang){
+      const expr = p.expr || "x";
+      let f; try{ f = new Function('x','return ('+expr+');'); f(1); }catch(_){ f = x=>x; }
+      const xmin=(p.xmin!=null?p.xmin:-5), xmax=(p.xmax!=null?p.xmax:5);
+      const W=340,H=210,pad=26,mid=H/2,ys=(H/2-22)/4;
+      const sx=x=>pad+(x-xmin)/(xmax-xmin)*(W-2*pad), sy=y=>mid-y*ys;
+      let path=''; for(let i=0;i<=120;i++){ const x=xmin+(xmax-xmin)*i/120; let y=f(x); y=Math.max(-4.2,Math.min(4.2,y)); path+=(i?'L':'M')+sx(x).toFixed(1)+' '+sy(y).toFixed(1)+' '; }
+      const tgt=(p.target!=null)?`<line x1="${pad}" y1="${sy(p.target)}" x2="${W-pad}" y2="${sy(p.target)}" stroke="#ef9f27" stroke-width="2" stroke-dasharray="5 4"/>`:'';
+      root.innerHTML=`<svg viewBox="0 0 ${W} ${H}" style="width:100%;max-width:520px;touch-action:none;cursor:crosshair" id="fp"></svg><div class="rw" id="fpr"></div>`;
+      const svg=root.querySelector('#fp');
+      svg.innerHTML=`<line x1="${pad}" y1="${mid}" x2="${W-pad}" y2="${mid}" stroke="#cbd5e1"/><line x1="${sx(0)}" y1="14" x2="${sx(0)}" y2="${H-14}" stroke="#cbd5e1"/><path d="${path}" fill="none" stroke="#4f46e5" stroke-width="2.5"/>${tgt}<circle id="fdot" r="6" fill="#ef4444"/>`;
+      const dot=svg.querySelector('#fdot');
+      svgDrag(svg, pt=>{
+        let x=xmin+(pt.x-pad)/(W-2*pad)*(xmax-xmin); x=Math.max(xmin,Math.min(xmax,x));
+        const y=f(x); dot.setAttribute('cx',sx(x)); dot.setAttribute('cy',sy(y));
+        let s=(lang==="zh"?`x = ${x.toFixed(2)}，f(x) = ${y.toFixed(2)}`:`x = ${x.toFixed(2)}, f(x) = ${y.toFixed(2)}`);
+        if(p.target!=null){ const d=Math.abs(y-p.target); s+=(lang==="zh"?`　（离目标 y=${p.target} 还差 ${d.toFixed(2)}）`:` (target ${p.target}, diff ${d.toFixed(2)})`); }
+        root.querySelector('#fpr').textContent=s;
+      });
+    },
+
+    // 拖动复平面上的点，看实部 / 虚部 / 模 / 幅角
+    complexPlane(root, p, lang){
+      const W=300,H=300,cx=150,cy=150,R=120;
+      root.innerHTML=`<svg viewBox="0 0 ${W} ${H}" style="width:100%;max-width:440px;touch-action:none;cursor:crosshair" id="cp"></svg><div class="rw" id="cpr"></div>`;
+      const svg=root.querySelector('#cp');
+      svg.innerHTML=`<line x1="20" y1="${cy}" x2="${W-20}" y2="${cy}" stroke="#cbd5e1"/><line x1="${cx}" y1="20" x2="${cx}" y2="${H-20}" stroke="#cbd5e1"/><circle cx="${cx}" cy="${cy}" r="${R}" fill="none" stroke="#e2e8f0"/><line id="cv" x1="${cx}" y1="${cy}" x2="${cx+70}" y2="${cy}" stroke="#4f46e5" stroke-width="2.5"/><circle id="cpnt" cx="${cx+70}" cy="${cy}" r="6" fill="#4f46e5"/>`;
+      svgDrag(svg, pt=>{
+        const x=pt.x-cx, y=cy-pt.y, r=Math.hypot(x,y), th=Math.atan2(y,x)*180/Math.PI;
+        svg.querySelector('#cv').setAttribute('x2',cx+x); svg.querySelector('#cv').setAttribute('y2',cy-y);
+        svg.querySelector('#cpnt').setAttribute('cx',cx+x); svg.querySelector('#cpnt').setAttribute('cy',cy-y);
+        root.querySelector('#cpr').textContent=(lang==="zh"?`z = ${x.toFixed(1)} + ${y.toFixed(1)}i　| 模 r=${r.toFixed(1)}，幅角 θ=${th.toFixed(0)}°`:`z = ${x.toFixed(1)} + ${y.toFixed(1)}i | r=${r.toFixed(1)}, θ=${th.toFixed(0)}°`);
+      });
+    },
+
+    // 模运算时钟：拨动指针看“绕回”后的余数
+    modClock(root,p,lang){
+      const m=(p.mod||5), W=300,H=300,cx=150,cy=150,R=110;
+      let ticks=''; for(let i=0;i<m;i++){ const a=i/m*2*Math.PI-Math.PI/2; ticks+=`<text x="${(cx+R*Math.cos(a)).toFixed(1)}" y="${(cy+R*Math.sin(a)+5).toFixed(1)}" font-size="17" text-anchor="middle" fill="#4f46e5" font-family="sans-serif">${i}</text>`; }
+      root.innerHTML=`<svg viewBox="0 0 ${W} ${H}" style="width:100%;max-width:440px;touch-action:none;cursor:crosshair" id="mc"></svg><div class="rw" id="mcr"></div>`;
+      const svg=root.querySelector('#mc');
+      svg.innerHTML=`<circle cx="${cx}" cy="${cy}" r="${R}" fill="#f8fafc" stroke="#cbd5e1"/>${ticks}<line id="mhand" x1="${cx}" y1="${cy}" x2="${cx}" y2="${cy-R}" stroke="#ef4444" stroke-width="3"/><circle id="mdot" cx="${cx}" cy="${cy-R}" r="8" fill="#ef4444"/>`;
+      svgDrag(svg, pt=>{
+        let deg=((Math.atan2(pt.y-cy,pt.x-cx)*180/Math.PI)+90+360)%360;
+        const idx=Math.round(deg/360*m)%m, ha=idx/m*2*Math.PI-Math.PI/2;
+        svg.querySelector('#mhand').setAttribute('x2',cx+R*Math.cos(ha)); svg.querySelector('#mhand').setAttribute('y2',cy+R*Math.sin(ha));
+        svg.querySelector('#mdot').setAttribute('cx',cx+R*Math.cos(ha)); svg.querySelector('#mdot').setAttribute('cy',cy+R*Math.sin(ha));
+        root.querySelector('#mcr').textContent=(lang==="zh"?`把整数排在圆上：指到格 ${idx} → ${idx} mod ${m} = ${idx}（超过 ${m} 就绕回）`:`integers on a circle: slot ${idx} → ${idx} mod ${m} = ${idx} (wrap after ${m})`);
+      });
+    },
+
+    // 拖动两个集合圆，看交集 / 并集随重叠变化
+    vennDrag(root,p,lang){
+      const na=(p.a||5), nb=(p.b||4), W=330,H=210;
+      const A={x:115,y:105,r:62}, B={x:215,y:105,r:62};
+      root.innerHTML=`<svg viewBox="0 0 ${W} ${H}" style="width:100%;max-width:520px;touch-action:none" id="vn"></svg><div class="rw" id="vnr"></div>`;
+      const svg=root.querySelector('#vn');
+      function draw(){
+        const d=Math.hypot(A.x-B.x,A.y-B.y); let ov=0;
+        if(d<A.r+B.r){ if(d<=Math.abs(A.r-B.r)) ov=Math.PI*Math.min(A.r,B.r)**2; else { const r=A.r,R=B.r,x=(d*d-R*R+r*r)/(2*d),h=Math.sqrt(Math.max(0,r*r-x*x)); ov=r*r*Math.acos(x/r)-x*h+R*R*Math.acos((d-x)/R)-(d-x)*h; } }
+        const frac=ov/(Math.PI*A.r*A.r), inter=Math.max(0,Math.round(frac*Math.min(na,nb))), uni=na+nb-inter;
+        svg.innerHTML=`<circle id="ca" cx="${A.x}" cy="${A.y}" r="${A.r}" fill="#4f46e522" stroke="#4f46e5" stroke-width="2"/><circle id="cb" cx="${B.x}" cy="${B.y}" r="${B.r}" fill="#0f766e22" stroke="#0f766e" stroke-width="2"/><text x="${A.x-22}" y="${A.y}" fill="#4f46e5" font-size="15" font-family="sans-serif">A</text><text x="${B.x+12}" y="${B.y}" fill="#0f766e" font-size="15" font-family="sans-serif">B</text>`;
+        ['ca','cb'].forEach(id=>{ const c=svg.querySelector('#'+id), obj=id==='ca'?A:B; c.style.cursor='grab'; c.addEventListener('pointerdown',e=>{ e.stopPropagation(); try{svg.setPointerCapture(e.pointerId);}catch(_){} const mv=ev=>{ const r=svg.getBoundingClientRect(),vb=svg.viewBox.baseVal; obj.x=(ev.clientX-r.left)/r.width*vb.width; obj.y=(ev.clientY-r.top)/r.height*vb.height; draw(); }; const up=()=>{ svg.removeEventListener('pointermove',mv); svg.removeEventListener('pointerup',up); }; svg.addEventListener('pointermove',mv); svg.addEventListener('pointerup',up); }); });
+        root.querySelector('#vnr').innerHTML=(lang==="zh"?`|A|=${na}，|B|=${nb}，重叠 ${Math.round(frac*100)}% → |A∩B|=${inter}，<b>|A∪B|=${uni}</b>`:`|A|=${na}, |B|=${nb}, overlap ${Math.round(frac*100)}% → |A∩B|=${inter}, <b>|A∪B|=${uni}</b>`);
+      }
+      draw();
+    },
+
+    // 命题真假：点开关 p、q，看 AND / OR / NOT / IMPLY / XOR 结果
+    truthToggle(root,p,lang){
+      const op=(p.op||'AND'), zh={AND:'且',OR:'或',NOT:'非',XOR:'异或',IMPLY:'推出'};
+      root.innerHTML=`<div style="display:flex;gap:12px;margin-bottom:10px"><button class="lv" id="tp">p = ${lang==='zh'?'真':'T'}</button><button class="lv" id="tq">q = ${lang==='zh'?'真':'T'}</button></div><div class="rw" id="tr"></div>`;
+      let pv=true,qv=true;
+      const ev=()=> op==='NOT'?!pv:op==='AND'?pv&&qv:op==='OR'?pv||qv:op==='XOR'?pv!==qv:!pv||qv;
+      function upd(){ const r=ev(); root.querySelector('#tp').textContent='p = '+(pv?(lang==='zh'?'真':'T'):(lang==='zh'?'假':'F')); root.querySelector('#tq').textContent='q = '+(qv?(lang==='zh'?'真':'T'):(lang==='zh'?'假':'F')); root.querySelector('#tr').innerHTML=(lang==="zh"?`p ${zh[op]} q = <b>${r?(lang==='zh'?'真':'T'):(lang==='zh'?'假':'F')}</b>`:`p ${op} q = <b>${r?'T':'F'}</b>`); }
+      root.querySelector('#tp').onclick=()=>{pv=!pv;upd();}; root.querySelector('#tq').onclick=()=>{qv=!qv;upd();};
+      upd();
+    },
+
+    // 特征值：拖动向量，看线性变换后的像；贴近特征方向时方向不变
+    eigenDrag(root,p,lang){
+      const A=[p.a??2,p.b??0,p.c??0,p.d??0.5], W=300,H=300,cx=150,cy=150,R=120;
+      const tr=A[0]+A[3], det=A[0]*A[3]-A[1]*A[2], disc=tr*tr-4*det; let lam=[];
+      if(disc>=0){ const s=Math.sqrt(disc); lam=[(tr+s)/2,(tr-s)/2]; } else lam=[tr/2];
+      function evec(l){ const m=[[A[0]-l,A[1]],[A[2],A[3]-l]]; if(Math.abs(m[0][0])+Math.abs(m[0][1])>1e-9) return Math.atan2(m[0][1],m[0][0]); if(Math.abs(m[1][0])+Math.abs(m[1][1])>1e-9) return Math.atan2(m[1][1],m[1][0]); return 0; }
+      const eAng=lam.map(evec);
+      root.innerHTML=`<svg viewBox="0 0 ${W} ${H}" style="width:100%;max-width:440px;touch-action:none;cursor:crosshair" id="en"></svg><div class="rw" id="enr"></div>`;
+      const svg=root.querySelector('#en');
+      function render(vx,vy){ const tx=A[0]*vx+A[1]*vy, ty=A[2]*vx+A[3]*vy;
+        let lines=`<line x1="20" y1="${cy}" x2="${W-20}" y2="${cy}" stroke="#cbd5e1"/><line x1="${cx}" y1="20" x2="${cx}" y2="${H-20}" stroke="#cbd5e1"/>`;
+        eAng.forEach(a=>{ lines+=`<line x1="${cx-R*Math.cos(a)}" y1="${cy+R*Math.sin(a)}" x2="${cx+R*Math.cos(a)}" y2="${cy-R*Math.sin(a)}" stroke="#fca5a5" stroke-width="1.5" stroke-dasharray="4 3"/>`; });
+        lines+=`<line x1="${cx}" y1="${cy}" x2="${cx+vx}" y2="${cy-vy}" stroke="#4f46e5" stroke-width="2.5"/><circle cx="${cx+vx}" cy="${cy-vy}" r="6" fill="#4f46e5"/><line x1="${cx}" y1="${cy}" x2="${cx+tx}" y2="${cy-ty}" stroke="#ef4444" stroke-width="2.5"/>`;
+        svg.innerHTML=lines;
+        let near=-1,best=1e9; eAng.forEach((a,i)=>{ const d=Math.min(Math.abs(Math.atan2(vy,vx)-a),Math.abs(Math.abs(Math.atan2(vy,vx)-a)-Math.PI)); if(d<best){best=d;near=i;} });
+        const aligned=best<0.14;
+        root.querySelector('#enr').textContent=(lang==="zh"?(aligned?`✅ 贴近特征方向：变换后方向不变，只被拉长 ${lam[near].toFixed(2)} 倍（这就是特征值 λ）`:`拖动蓝色向量（看红色像）；当落进浅红虚线（特征方向）时，方向不再变、只被拉长`):(aligned?`✅ near eigen-direction: direction unchanged, stretched by λ=${lam[near].toFixed(2)}`:`drag the blue vector (red = image); when it sits on a dashed red line its direction stays fixed`));
+      }
+      svgDrag(svg, pt=>{ let x=pt.x-cx,y=cy-pt.y; const r=Math.hypot(x,y); if(r>R){x*=R/r;y*=R/r;} render(x,y); });
+      render(80,30);
+    },
+
+    // 测度：拖动两条区间端点，看长度与可加性
+    measureLine(root,p,lang){
+      const W=340,H=170,lo=0,hi=10, sx=x=>24+(x-lo)/(hi-lo)*(W-48);
+      let I=[{a:1,b:4},{a:5,b:8}];
+      root.innerHTML=`<svg viewBox="0 0 ${W} ${H}" style="width:100%;max-width:540px;touch-action:none" id="ml"></svg><div class="rw" id="mlr"></div>`;
+      const svg=root.querySelector('#ml');
+      function draw(){
+        svg.innerHTML=`<line x1="24" y1="60" x2="${W-24}" y2="60" stroke="#cbd5e1"/><text x="${sx(lo)}" y="80" font-size="11" fill="#94a3b8" text-anchor="middle">${lo}</text><text x="${sx(hi)}" y="80" font-size="11" fill="#94a3b8" text-anchor="middle">${hi}</text><rect id="r0" x="${sx(I[0].a)}" y="48" width="${Math.max(0,sx(I[0].b)-sx(I[0].a))}" height="24" fill="#4f46e533" stroke="#4f46e5" stroke-width="2"/><rect id="r1" x="${sx(I[1].a)}" y="48" width="${Math.max(0,sx(I[1].b)-sx(I[1].a))}" height="24" fill="#0f766e33" stroke="#0f766e" stroke-width="2"/>`;
+        const L0=I[0].b-I[0].a, L1=I[1].b-I[1].a;
+        const xs=[I[0].a,I[0].b,I[1].a,I[1].b].sort((a,b)=>a-b); let uni=0; for(let k=0;k<xs.length;k+=2) uni+=xs[k+1]-xs[k];
+        root.querySelector('#mlr').innerHTML=(lang==="zh"?`区间1长=${L0.toFixed(1)}，区间2长=${L1.toFixed(1)}，并集测度=<b>${uni.toFixed(1)}</b>（不重叠时两长相加 = 可加性）`:`len1=${L0.toFixed(1)}, len2=${L1.toFixed(1)}, measure of union=<b>${uni.toFixed(1)}</b> (additive when disjoint)`);
+        [0,1].forEach(k=>{ const rect=svg.querySelector('#r'+k); rect.style.cursor='ew-resize'; rect.addEventListener('pointerdown',ev=>{ ev.stopPropagation(); try{svg.setPointerCapture(ev.pointerId);}catch(_){} const r=svg.getBoundingClientRect(),vb=svg.viewBox.baseVal; const toX=v=>(v-24)/(W-48)*(hi-lo)+lo; const mx=toX((ev.clientX-r.left)/r.width*vb.width); const e=(mx<(I[k].a+I[k].b)/2)?'a':'b'; const mv=ev2=>{ let v=toX((ev2.clientX-r.left)/r.width*vb.width); v=Math.max(lo,Math.min(hi,v)); I[k][e]=v; if(I[k].a>I[k].b){const t=I[k].a;I[k].a=I[k].b;I[k].b=t;} draw(); }; const up=()=>{svg.removeEventListener('pointermove',mv);svg.removeEventListener('pointerup',up);}; svg.addEventListener('pointermove',mv); svg.addEventListener('pointerup',up); }); });
+      }
+      draw();
+    },
+
+    // 拖动一个向量，看分量 / 模长 / 与 x 轴夹角（理解向量空间、坐标、内积）
+    vector2d(root,p,lang){
+      const W=320,H=320,cx=160,cy=160,R=130;
+      root.innerHTML=`<svg viewBox="0 0 ${W} ${H}" style="width:100%;max-width:460px;touch-action:none;cursor:crosshair" id="v2"></svg><div class="rw" id="v2r"></div>`;
+      const svg=root.querySelector('#v2');
+      function render(x,y){
+        let lines=`<line x1="20" y1="${cy}" x2="${W-20}" y2="${cy}" stroke="#cbd5e1"/><line x1="${cx}" y1="20" x2="${cx}" y2="${H-20}" stroke="#cbd5e1"/>`;
+        if(p.showProj){ lines+=`<line x1="${cx}" y1="${cy}" x2="${cx+x}" y2="${cy}" stroke="#0f766e" stroke-width="1.5" stroke-dasharray="3 3"/><line x1="${cx+x}" y1="${cy}" x2="${cx+x}" y2="${cy-y}" stroke="#0f766e" stroke-width="1.5" stroke-dasharray="3 3"/>`; }
+        lines+=`<line x1="${cx}" y1="${cy}" x2="${cx+x}" y2="${cy-y}" stroke="#4f46e5" stroke-width="3"/><circle cx="${cx+x}" cy="${cy-y}" r="6" fill="#4f46e5"/>`;
+        svg.innerHTML=lines;
+        const mag=Math.hypot(x,y), ang=Math.atan2(-y,x)*180/Math.PI;
+        let s=(lang==="zh"?`向量 v = (${x.toFixed(0)}, ${y.toFixed(0)})　| 模长 |v|=${mag.toFixed(1)}，与 x 轴夹角 ≈ ${ang.toFixed(0)}°`:`v = (${x.toFixed(0)}, ${y.toFixed(0)}) | |v|=${mag.toFixed(1)}, angle ≈ ${ang.toFixed(0)}°`);
+        if(p.showProj) s+=(lang==="zh"?`　（投影到坐标轴：${Math.abs(x).toFixed(0)} 与 ${Math.abs(y).toFixed(0)}）`:` (axis projections ${Math.abs(x).toFixed(0)}, ${Math.abs(y).toFixed(0)})`);
+        root.querySelector('#v2r').textContent=s;
+      }
+      svgDrag(svg, pt=>{ let x=pt.x-cx,y=cy-pt.y; const r=Math.hypot(x,y); if(r>R){x*=R/r;y*=R/r;} render(x,y); });
+      render(90,60);
+    },
+
+    // 拖动两个向量，看它们相加（平行四边形法则）—— 理解线性组合 / 张成
+    vecSum(root,p,lang){
+      const W=320,H=320,cx=160,cy=160;
+      const A={x:80,y:-40}, B={x:40,y:-90};
+      root.innerHTML=`<svg viewBox="0 0 ${W} ${H}" style="width:100%;max-width:460px;touch-action:none" id="vs"></svg><div class="rw" id="vsr"></div>`;
+      const svg=root.querySelector('#vs');
+      function render(){
+        const Sx=A.x+B.x, Sy=A.y+B.y;
+        svg.innerHTML=`<line x1="20" y1="${cy}" x2="${W-20}" y2="${cy}" stroke="#cbd5e1"/><line x1="${cx}" y1="20" x2="${cx}" y2="${H-20}" stroke="#cbd5e1"/>
+          <line x1="${cx}" y1="${cy}" x2="${cx+A.x}" y2="${cy+A.y}" stroke="#4f46e5" stroke-width="3"/><circle cx="${cx+A.x}" cy="${cy+A.y}" r="6" fill="#4f46e5"/>
+          <line x1="${cx}" y1="${cy}" x2="${cx+B.x}" y2="${cy+B.y}" stroke="#0f766e" stroke-width="3"/><circle cx="${cx+B.x}" cy="${cy+B.y}" r="6" fill="#0f766e"/>
+          <line x1="${cx+A.x}" y1="${cy+A.y}" x2="${cx+Sx}" y2="${cy+Sy}" stroke="#0f766e" stroke-width="2" stroke-dasharray="4 3"/>
+          <line x1="${cx+B.x}" y1="${cy+B.y}" x2="${cx+Sx}" y2="${cy+Sy}" stroke="#4f46e5" stroke-width="2" stroke-dasharray="4 3"/>
+          <line x1="${cx}" y1="${cy}" x2="${cx+Sx}" y2="${cy+Sy}" stroke="#ef4444" stroke-width="3.5"/><circle cx="${cx+Sx}" cy="${cy+Sy}" r="6" fill="#ef4444"/>`;
+        root.querySelector('#vsr').textContent=(lang==="zh"?`a + b = (${A.x+B.x}, ${A.y+B.y})　拖动蓝/绿向量，看红色“和向量”随平行四边形移动`:`a + b = (${A.x+B.x}, ${A.y+B.y}) — drag the blue/green vectors; the red sum moves with the parallelogram`);
+      }
+      [['a',A,'#4f46e5'],['b',B,'#0f766e']].forEach(([k,obj,col])=>{
+        const c=svg.querySelector('#vs'); // bind on svg for robust drag
+      });
+      svg.addEventListener('pointerdown',e=>{ try{svg.setPointerCapture(e.pointerId);}catch(_){} const pt=svgPt(svg,e);
+        let best=null,bd=1e9; [['a',A],['b',B]].forEach(([k,o])=>{ const d=Math.hypot((cx+o.x)-pt.x,(cy+o.y)-pt.y); if(d<bd){bd=d;best=o;} });
+        const mv=ev=>{ const q=svgPt(svg,ev); best.x=Math.max(-150,Math.min(150,q.x-cx)); best.y=Math.max(-150,Math.min(150,q.y-cy)); render(); };
+        const up=()=>{ svg.removeEventListener('pointermove',mv); svg.removeEventListener('pointerup',up); };
+        svg.addEventListener('pointermove',mv); svg.addEventListener('pointerup',up);
+      });
+      render();
+    }
+  };
+
+  // 初始化
+  activeId = C[0].id;
+  renderLevels();
+  renderSubjects();
+  renderCourses();
+  renderLens();
+  renderNav();
+  renderMain();
+</script>
+</body>
+</html>

@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Mr. Math · 加概念小工具（免代码）</title>
+<style>
+  :root{ --bg:#f7f8fc; --panel:#fff; --ink:#1f2937; --muted:#6b7280; --indigo:#4f46e5; --indigo-soft:#eef2ff; --line:#e5e7eb; }
+  *{box-sizing:border-box;}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--ink);margin:0;padding:18px 22px 80px;line-height:1.6;}
+  h1{font-size:20px;color:var(--indigo);margin:0 0 4px;}
+  .sub{color:var(--muted);font-size:13px;margin-bottom:18px;}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin-bottom:16px;box-shadow:0 1px 3px rgba(16,24,40,.05);}
+  .card h2{font-size:15px;margin:0 0 12px;color:var(--indigo);}
+  label{display:block;font-size:13px;font-weight:600;color:var(--muted);margin:10px 0 4px;}
+  input[type=text],textarea,select{width:100%;border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:14px;font-family:inherit;color:var(--ink);background:#fff;}
+  textarea{resize:vertical;min-height:54px;}
+  .row{display:flex;gap:12px;flex-wrap:wrap;}
+  .row>div{flex:1;min-width:220px;}
+  .lvls{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px;}
+  .lvls label{margin:0;font-weight:600;color:var(--ink);background:var(--indigo-soft);padding:5px 10px;border-radius:999px;cursor:pointer;border:1px solid transparent;}
+  .lvls input{display:none;}
+  .lvls input:checked + span{color:var(--indigo);}
+  .hint{font-size:12px;color:var(--muted);margin-top:4px;}
+  button{background:var(--indigo);color:#fff;border:none;border-radius:8px;padding:9px 16px;font-weight:700;font-size:14px;cursor:pointer;}
+  button.ghost{background:#fff;color:var(--indigo);border:1px solid var(--indigo);}
+  .btnrow{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px;}
+  .rep{margin-bottom:14px;padding-bottom:12px;border-bottom:1px dashed var(--line);}
+  .rep:last-child{border-bottom:none;}
+  .del{float:right;background:#fee2e2;color:#b91c1c;font-size:12px;padding:3px 9px;border-radius:6px;}
+  #out{width:100%;min-height:220px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12.5px;}
+  .pill{display:inline-block;font-size:11px;background:#eef2ff;color:var(--indigo);border-radius:6px;padding:2px 8px;margin:2px 4px 2px 0;}
+  .warn{color:#b45309;font-size:13px;}
+  .ok{color:#059669;font-size:13px;}
+</style>
+</head>
+<body>
+<h1>Mr. Math · 加概念小工具</h1>
+<div class="sub">免代码添加概念：填完表单 → 下载 <code>user-concepts.js</code> → 放进 <code>content/</code> 文件夹 → 阅读器自动显示。无需改任何代码。</div>
+
+<div class="card">
+  <h2>① 基本信息</h2>
+  <div class="row">
+    <div><label>概念 id（英文小写下划线，唯一）</label><input type="text" id="id" placeholder="例如 quadratic"></div>
+    <div><label>所属课程（决定出现在哪个“课程”筛选下）</label><select id="course"></select></div>
+  </div>
+  <div class="row">
+    <div><label>科目域（选课程后会自动匹配；也可手动选）</label><select id="subject"></select></div>
+  </div>
+  <div class="row">
+    <div><label>标题（中文）</label><input type="text" id="title_zh" placeholder="二次函数"></div>
+    <div><label>标题（英文，可留空＝复制中文）</label><input type="text" id="title_en" placeholder="Quadratic Function"></div>
+  </div>
+  <label>适用学段（可多选）</label>
+  <div class="lvls" id="levels"></div>
+  <label>配图（静态示意图，可选）</label><select id="diagram"></select>
+</div>
+
+<div class="card">
+  <h2>② 九步内容（中文必填，英文可留空＝复制中文）</h2>
+  <div id="steps"></div>
+</div>
+
+<div class="card">
+  <h2>③ 梯度例题（可加多行）</h2>
+  <div id="examples"></div>
+  <div class="btnrow"><button class="ghost" type="button" onclick="addExample()">＋ 加一行例题</button></div>
+</div>
+
+<div class="card">
+  <h2>④ 实际应用 / 行业透镜（每行选一个行业，决定它出现在哪个透镜下）</h2>
+  <div id="rw"></div>
+  <div class="btnrow"><button class="ghost" type="button" onclick="addRW()">＋ 加一行应用</button></div>
+</div>
+
+<div class="card">
+  <h2>⑤ 互动组件（可选——让用户拖动/点击亲手理解概念）</h2>
+  <label>组件类型</label>
+  <select id="wtype" onchange="showWhelp()">
+    <option value="none">无（纯文字 + 静态配图）</option>
+    <option value="functionPlot">functionPlot｜拖动 x 看曲线 y（可设目标线，用来解方程）</option>
+    <option value="complexPlane">complexPlane｜拖动复平面上的点看模/幅角</option>
+    <option value="modClock">modClock｜拨动时钟看模运算余数</option>
+    <option value="vennDrag">vennDrag｜拖动两个集合圆看交集/并集</option>
+    <option value="truthToggle">truthToggle｜点击 p/q 开关看逻辑连接词结果</option>
+    <option value="eigenDrag">eigenDrag｜拖动向量看线性变换后的特征方向</option>
+    <option value="measureLine">measureLine｜拖动区间端点看长度与可加性</option>
+    <option value="vector2d">vector2d｜拖动二维向量看分量/模长/夹角（可显示投影）</option>
+    <option value="vecSum">vecSum｜拖动两个向量看平行四边形法则求和</option>
+  </select>
+  <div class="hint" id="whelp"></div>
+  <div class="row">
+    <div><label>互动提示（中文）</label><input type="text" id="wp_zh" placeholder="拖动小球，观察…"></div>
+    <div><label>互动提示（英文，可留空＝复制中文）</label><input type="text" id="wp_en"></div>
+  </div>
+  <label>组件参数（JSON，按上面提示填；留空＝ {}）</label>
+  <textarea id="wparams" style="min-height:70px;font-family:ui-monospace,monospace;">{}</textarea>
+</div>
+
+<div class="card">
+  <h2>⑥ 生成 & 导出</h2>
+  <div class="btnrow">
+    <button type="button" onclick="preview()">预览 / 校验当前</button>
+    <button class="ghost" type="button" onclick="addToList()">加入列表（可加多个）</button>
+    <button class="ghost" type="button" onclick="downloadAll()">下载 user-concepts.js</button>
+  </div>
+  <div id="msg" style="margin-top:10px;"></div>
+  <label style="margin-top:12px;">生成的概念对象（也可手动复制）</label>
+  <textarea id="out" readonly></textarea>
+  <div id="list" style="margin-top:12px;"></div>
+</div>
+
+<script src="content/concepts.js"></script>
+<script>
+  const S = window.MRMATH_SUBJECTS || [];
+  const CO = window.MRMATH_COURSES || [];
+  const D = window.MRMATH_DIAGRAMS || {};
+  const LE = window.MRMATH_LENSES || [];
+  const L = window.MRMATH_LEVELS || [];
+  const STEP = [["core","内核"],["pro","专业描述"],["analogy","生活类比"],["analogyLimit","类比失效点"],["derivation","推导"],["boundary","边界/反例"],["feynman","费曼自测"],["review","间隔复习"]];
+  const WHELP = {
+    functionPlot:'参数示例：{"expr":"2*x+1","xmin":-1,"xmax":5,"target":5}　expr 是 y 关于 x 的公式。',
+    complexPlane:'参数示例：{}　无需参数，直接拖动。',
+    modClock:'参数示例：{"mod":12}　mod 为模数（时钟格数）。',
+    vennDrag:'参数示例：{"a":5,"b":4}　a、b 为两个集合的元素个数。',
+    truthToggle:'参数示例：{"op":"AND"}　op 取 AND/OR/NOT/IMPLY/XOR。',
+    eigenDrag:'参数示例：{"a":2,"b":0,"c":0,"d":0.5}　2×2 矩阵 [[a,b],[c,d]]。',
+    measureLine:'参数示例：{}　无需参数，直接拖动区间端点。',
+    vector2d:'参数示例：{"x":3,"y":2,"showProj":true}　x,y 为初始向量分量；showProj 为是否显示投影。',
+    vecSum:'参数示例：{"ax":3,"ay":1,"bx":1,"by":3}　ax,ay 为向量 a 分量，bx,by 为向量 b 分量。'
+  };
+  let COLLECTED = [];
+
+  // 填充下拉
+  const subjSel=document.getElementById("subject");
+  S.forEach(s=>{ const o=document.createElement("option"); o.value=s.id; o.textContent=s.label_zh+" / "+s.label_en; subjSel.appendChild(o); });
+  const coursSel=document.getElementById("course");
+  coursSel.appendChild(new Option("（不指定课程 · 仅按科目）","none"));
+  CO.slice().sort((a,b)=> (a.subjectId||"").localeCompare(b.subjectId||"") || (a.order||0)-(b.order||0)).forEach(c=>{
+    const o=document.createElement("option"); o.value=c.id; o.textContent=c.label_zh+" / "+c.label_en; o.dataset.subj=c.subjectId; coursSel.appendChild(o);
+  });
+  coursSel.addEventListener("change", function(){
+    const cid=this.value; if(cid==="none"){ return; }
+    const c=CO.find(x=>x.id===cid); if(c && c.subjectId){ subjSel.value=c.subjectId; }
+  });
+  const diaSel=document.getElementById("diagram");
+  diaSel.appendChild(new Option("（无配图）","none"));
+  Object.keys(D).forEach(k=>{ diaSel.appendChild(new Option(k,"__"+k)); });
+  const lvlBox=document.getElementById("levels");
+  L.filter(l=>l.id!=="all").forEach(l=>{ const lab=document.createElement("label"); lab.innerHTML='<input type="checkbox" value="'+l.id+'"><span>'+l.label_zh+'</span>'; lvlBox.appendChild(lab); });
+
+  // 九步字段
+  const stepsBox=document.getElementById("steps");
+  STEP.forEach(([k,label])=>{
+    const div=document.createElement("div"); div.style.marginBottom="8px";
+    div.innerHTML='<label>'+label+'（中文）</label><textarea id="'+k+'" placeholder="'+label+'…"></textarea>'+
+      '<label style="margin-top:4px;">'+label+'（英文，可留空）</label><textarea id="'+k+'_en" placeholder="optional"></textarea>';
+    stepsBox.appendChild(div);
+  });
+
+  function addExample(){ const box=document.getElementById("examples"); const d=document.createElement("div"); d.className="rep"; d.innerHTML='<button class="del" type="button" onclick="this.parentNode.remove()">删除</button>'+
+    '<label>题目（中文）</label><textarea class="q_zh"></textarea><label>题目（英文）</label><textarea class="q_en"></textarea>'+
+    '<label>解答（中文）</label><textarea class="a_zh"></textarea><label>解答（英文）</label><textarea class="a_en"></textarea>'; box.appendChild(d); }
+  function addRW(){ const box=document.getElementById("rw"); const d=document.createElement("div"); d.className="rep";
+    let opts='<option value="">（选行业）</option>'; LE.forEach(l=>{ opts+='<option value="'+l.id+'">'+l.label_zh+' / '+l.label_en+'</option>'; });
+    d.innerHTML='<button class="del" type="button" onclick="this.parentNode.remove()">删除</button>'+
+      '<label>行业（中文）</label><input type="text" class="industry_zh" placeholder="金融"><label>行业（英文）</label><input type="text" class="industry_en" placeholder="Finance">'+
+      '<label>场景（中文）</label><textarea class="scene_zh"></textarea><label>场景（英文）</label><textarea class="scene_en"></textarea>'+
+      '<label>为什么（中文）</label><textarea class="why_zh"></textarea><label>为什么（英文）</label><textarea class="why_en"></textarea>'+
+      '<label style="margin-top:4px;">归属行业透镜</label><select class="lens">'+opts+'</select>'; box.appendChild(d); }
+  addExample(); addRW();
+
+  function showWhelp(){ const t=document.getElementById("wtype").value; document.getElementById("whelp").textContent = t==="none"?"":(WHELP[t]||""); }
+
+  // 工具
+  const v=id=>document.getElementById(id).value;
+  const jstr=s=>JSON.stringify(String(s==null?"":s));
+  const te=(zid,eid)=>{ const e=document.getElementById(eid).value.trim(); return e!==""?e:document.getElementById(zid).value; };
+
+  function buildObj(){
+    const errs=[];
+    const id=v("id").trim(); if(!id) errs.push("id 必填");
+    const subj=v("subject"); const sObj=S.find(s=>s.id===subj)||{};
+    const course=v("course"); const hasCourse = !!course && course!=="none";
+    const levels=Array.from(document.querySelectorAll('#levels input:checked')).map(c=>c.value); if(!levels.length) errs.push("至少选一个学段");
+    if(!hasCourse) errs.push("请选择一个课程（必填，决定概念归属哪个课程筛选）");
+    const dia=v("diagram"); const diagram = dia==="none"?"":dia.replace(/^__/,"");
+    let obj = "  {\n";
+    obj += "    id: "+jstr(id)+",\n";
+    obj += "    title_zh: "+jstr(v("title_zh"))+", title_en: "+jstr(te("title_zh","title_en"))+",\n";
+    obj += "    subjectId: "+jstr(subj)+", subject_zh: "+jstr(sObj.label_zh||"")+", subject_en: "+jstr(sObj.label_en||"")+",\n";
+    if(hasCourse) obj += "    courseId: "+jstr(course)+",\n";
+    obj += "    level: ["+levels.map(jstr).join(", ")+"],\n";
+    if(diagram) obj += "    diagram: "+jstr(diagram)+",\n";
+    // interactive
+    const wt=v("wtype");
+    if(wt!=="none"){
+      const ptext=document.getElementById("wparams").value.trim()||"{}";
+      let params="{}"; try{ params=JSON.stringify(JSON.parse(ptext)); }catch(e){ errs.push("组件参数不是合法 JSON，已用 {}"); }
+      obj += "    interactive: {\n      type: "+jstr(wt)+",\n      prompt_zh: "+jstr(v("wp_zh"))+", prompt_en: "+jstr(te("wp_zh","wp_en"))+",\n      params: "+params+"\n    },\n";
+      if(!v("wp_zh").trim()) errs.push("互动提示(中文)建议填写");
+    }
+    // steps
+    STEP.forEach(([k])=>{ obj += "    "+k+"_zh: "+jstr(v(k))+", "+k+"_en: "+jstr(te(k,k+"_en"))+",\n"; if(!v(k).trim()) errs.push(labelOf(k)+"（中文）未填"); });
+    // examples
+    const exs=Array.from(document.querySelectorAll('#examples .rep')).map(r=>({zq:r.querySelector('.q_zh').value,tq:r.querySelector('.q_en').value,za:r.querySelector('.a_zh').value,ta:r.querySelector('.a_en').value}));
+    obj += "    examples: [\n"+exs.filter(e=>e.zq.trim()||e.za.trim()).map(e=>"      { q_zh: "+jstr(e.zq)+", q_en: "+jstr(e.tq||e.zq)+", a_zh: "+jstr(e.za)+", a_en: "+jstr(e.ta||e.za)+" }").join(",\n")+"\n    ],\n";
+    // realWorld
+    const rws=Array.from(document.querySelectorAll('#rw .rep')).map(r=>({iz:r.querySelector('.industry_zh').value,tz:r.querySelector('.industry_en').value,sz:r.querySelector('.scene_zh').value,ty:r.querySelector('.scene_en').value,wz:r.querySelector('.why_zh').value,wy:r.querySelector('.why_en').value,ln:r.querySelector('.lens').value}));
+    const validRw=rws.filter(r=>r.iz.trim()&&r.sz.trim()&&r.wz.trim()&&r.ln);
+    obj += "    realWorld: [\n"+validRw.map(r=>"      { industry_zh: "+jstr(r.iz)+", industry_en: "+jstr(r.tz||r.iz)+", scene_zh: "+jstr(r.sz)+", scene_en: "+jstr(r.ty||r.sz)+", why_zh: "+jstr(r.wz)+", why_en: "+jstr(r.wy||r.wz)+", lens: "+jstr(r.ln)+" }").join(",\n")+"\n    ],\n";
+    // lenses 自动汇总
+    const lenses=[...new Set(validRw.map(r=>r.ln))];
+    obj += "    lenses: ["+lenses.map(jstr).join(", ")+"]\n";
+    obj += "  }";
+    return {obj, errs, id};
+  }
+  function labelOf(k){ const m={"core":"内核","pro":"专业描述","analogy":"生活类比","analogyLimit":"类比失效点","derivation":"推导","boundary":"边界/反例","feynman":"费曼自测","review":"间隔复习"}; return m[k]||k; }
+
+  function preview(){
+    const {obj,errs}=buildObj();
+    document.getElementById("out").value=obj;
+    const msg=document.getElementById("msg");
+    if(errs.length){ msg.innerHTML='<div class="warn">⚠ 请补完：'+errs.join("；")+'</div>'; }
+    else { msg.innerHTML='<div class="ok">✅ 校验通过。可“加入列表”或直接复制上面对象。</div>'; }
+  }
+  function addToList(){
+    const r=buildObj(); if(r.errs.length){ document.getElementById("msg").innerHTML='<div class="warn">⚠ 请先补完：'+r.errs.join("；")+'</div>'; return; }
+    COLLECTED.push(r.obj); renderList();
+    document.getElementById("msg").innerHTML='<div class="ok">✅ 已加入列表（共 '+COLLECTED.length+' 个）。继续加，或下载。</div>';
+  }
+  function renderList(){ const b=document.getElementById("list"); b.innerHTML='<b>已加入 '+COLLECTED.length+' 个：</b> '+COLLECTED.map((o,i)=>'<span class="pill">#'+(i+1)+' '+idOf(o)+'</span>').join(""); }
+  function idOf(o){ const m=o.match(/id:\s*"([^"]+)"/); return m?m[1]:"?"; }
+  function downloadAll(){
+    let arr=COLLECTED.slice();
+    if(!arr.length){ const r=buildObj(); if(r.errs.length){ document.getElementById("msg").innerHTML='<div class="warn">⚠ 当前有缺失，无法导出。</div>'; return; } arr=[r.obj]; }
+    const file="window.MRMATH_USER_CONCEPTS = [\n"+arr.join(",\n")+"\n];\n";
+    const blob=new Blob([file],{type:"text/javascript"}); const url=URL.createObjectURL(blob);
+    const a=document.createElement("a"); a.href=url; a.download="user-concepts.js"; a.click(); URL.revokeObjectURL(url);
+    document.getElementById("msg").innerHTML='<div class="ok">✅ 已下载 user-concepts.js（'+arr.length+' 个概念）。把它放进 content/ 文件夹，刷新阅读器即可看到。</div>';
+  }
+</script>
+</body>
+</html>
