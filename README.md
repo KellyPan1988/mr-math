@@ -3,6 +3,8 @@
 > 一款让"初中到博士"全人群系统学懂数学、且真正好玩的游戏化学习产品。
 > 当前阶段：**内容优先**（核心内容 + 双语阅读器已成型，游戏层与用户研究待启动）。
 
+[English](README.en.md)
+
 ## 目录结构
 
 ```
@@ -15,9 +17,15 @@ Mr. Math/
 ├── index.html                 # 双语内容阅读器（双击即开，手机可用；语言/学段/科目/课程/行业透镜五重筛选；九步标签/SVG 配图/互动探索）
 ├── add-concept.html           # 免代码加概念工具：填表单 → 下载 user-concepts.js → 放进 content/ 自动显示
 ├── content/
-│   ├── concepts.js            # ★核心数据层（16 种子概念 + 7 科目域 MRMATH_SUBJECTS + 24 门课程 MRMATH_COURSES + 7 行业透镜 + 51 配图 + 6 类互动组件）
+│   ├── concepts.js            # ★核心数据层（16 种子概念 + 7 科目域 MRMATH_SUBJECTS + 24 门课程 MRMATH_COURSES + 7 行业透镜 + 17 张双语配图（34 个 SVG 变体） + 6 类互动组件）
 │   ├── courses-*.js           # 14 个课程扩展数据文件（共 168 概念）：linalg / prob / calculus / complexana / diffgeom / funcan / info / optim / realana / numerical / rest / number / discrete / logic
 │   └── user-concepts.js       # 用户自建概念（工具生成，当前为空占位）
+├── scripts/validate.js        # 数据完整性校验（npm run validate）
+├── package.json               # 仅脚本配置，零运行时依赖
+├── LICENSE                    # 代码许可：MIT
+├── LICENSE-CONTENT.md         # 内容许可：CC BY-NC-SA 4.0（非商用）
+├── README.en.md               # 英文版说明
+├── .gitignore                 # 排除 OneDrive 临时文件、内部记忆与工具缓存
 └── slice_derivative.html      # 旧 3D 探针（降级为"未来 3D 场景原型参考"，非当前产品形态）
 ```
 
@@ -34,9 +42,21 @@ Mr. Math/
 - 改文案 = 改对应 `_zh` / `_en` 字段；加配图 = 在 `MRMATH_DIAGRAMS` 加键并在概念里引用。
 - 不动 `index.html` 引擎代码。
 
+## 技术栈与校验
+
+- **当前运行时**：原生 HTML + JavaScript，数据层挂 `window.MRMATH_*`；旧 3D 探针用 Three.js。零依赖、双击即开、无需构建。
+- **长期路线**：Godot 4 + GDScript 做游戏层；计划把概念数据抽成纯 JSON，网页端与 Godot 端共用同一份数据源（见 GDD 技术路线）。
+- **数据校验**：在项目根目录运行 `npm run validate`，会检查概念总数、ID 重复、必填字段、科目域/课程/透镜/配图引用，以及两个 HTML 页面的脚本引用；无依赖，任何时候都能跑。
+
+## 许可
+
+- **代码**：MIT（见 `LICENSE`）。
+- **内容**：概念数据、设计文档与研究材料采用 CC BY-NC-SA 4.0，仅限非商业使用；商业用途需另行取得书面授权（见 `LICENSE-CONTENT.md`）。
+- **第三方素材**：OpenStax、GeoGebra、Penrose 等资源遵循各自原始许可，其中 CC BY-NC 类不得用于 B2B 场景。
+
 ## 当前进度与下一步（2026-12-16 更新）
 
-- **已落地**：双语阅读器（语言/学段/科目/课程/行业透镜五重筛选）、**184 个概念**（ID 无重复；16 种子 + 168 课程扩展）、7 科目域 / 24 课程 / 7 行业透镜 / 51 配图 / 6 类互动组件、免代码加概念工具、Git 版本管理（已初始化）。
+- **已落地**：双语阅读器（语言/学段/科目/课程/行业透镜五重筛选）、**184 个概念**（ID 无重复；16 种子 + 168 课程扩展）、7 科目域 / 24 课程 / 7 行业透镜 / 17 张双语配图（34 个 SVG 变体） / 6 类互动组件、免代码加概念工具、Git 版本管理（本地仓库，尚未推送远程）。
 - **本轮补齐**：数论 6→16、离散 7→17、逻辑与基础 2→12（新增 `courses-number.js` / `courses-discrete.js` / `courses-logic.js` 共 30 个概念），三域不再是最薄块。
 - **已定方向**：双语、内容优先、受众初中→博士、七大科目域、游戏层与内容层解耦（九步→游戏节拍）、星系解锁、行业透镜、变现红线、技术路线（Godot + Web 切片）；文件落盘位置已拍板留在本地 OneDrive 目录。
 - **研究中**：情感基调——问卷与访谈提纲已起草，**竞品情绪审计已完成**；尚未找真实用户实测，GDD §15 未定稿。
@@ -44,4 +64,4 @@ Mr. Math/
 - **未启动**：休息/钓鱼小游戏、3D 场景与 Godot 迁移。
 
 ---
-*作者/负责人：Kelly。文件位于 OneDrive 同步目录（2026-12-16 拍板保留），Git 已初始化用于版本回退。*
+*作者/负责人：Kelly。文件位于 OneDrive 同步目录（2026-12-16 拍板保留），Git 本地仓库已初始化用于版本回退。*

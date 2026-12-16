@@ -1,0 +1,12 @@
+{
+  "name": "mr-math",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Mr. Math - bilingual math concept library and reader (content-first stage)",
+  "scripts": {
+    "validate": "node scripts/validate.js",
+    "check": "npm run validate"
+  },
+  "license": "SEE LICENSE IN LICENSE",
+  "author": "Kelly Pan"
+}

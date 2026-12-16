@@ -1,0 +1,25 @@
+# OneDrive / 操作系统生成的临时文件
+~$*
+Thumbs.db
+Desktop.ini
+.DS_Store
+*.lnk
+
+# WorkBuddy 内部记忆与会话数据（本地保留，不入库）
+.workbuddy/
+
+# Node / 前端工具
+node_modules/
+npm-debug.log*
+*.log
+
+# Godot 导出与缓存（未来迁移时启用）
+.godot/
+*.import
+export.cfg
+export_presets.cfg
+
+# 编辑器临时文件
+*.swp
+*.swo
+*~
