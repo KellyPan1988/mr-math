@@ -1,0 +1,509 @@
+{
+  "MRMATH_LEVELS": [
+    {
+      "id": "all",
+      "order": 0,
+      "label_zh": "全部",
+      "label_en": "All"
+    },
+    {
+      "id": "middle",
+      "order": 1,
+      "label_zh": "初中",
+      "label_en": "Middle School"
+    },
+    {
+      "id": "high",
+      "order": 2,
+      "label_zh": "高中",
+      "label_en": "High School"
+    },
+    {
+      "id": "undergrad",
+      "order": 3,
+      "label_zh": "本科",
+      "label_en": "Undergrad"
+    },
+    {
+      "id": "grad",
+      "order": 4,
+      "label_zh": "研究生",
+      "label_en": "Grad"
+    },
+    {
+      "id": "phd",
+      "order": 5,
+      "label_zh": "博士",
+      "label_en": "PhD"
+    }
+  ],
+  "MRMATH_SUBJECTS": [
+    {
+      "id": "analysis",
+      "label_zh": "分析",
+      "label_en": "Analysis",
+      "color": "#4f46e5",
+      "desc_zh": "变化与无穷：函数/极限/导数/积分/级数/微积分/实分析…",
+      "desc_en": "Change & infinity"
+    },
+    {
+      "id": "algebra",
+      "label_zh": "代数",
+      "label_en": "Algebra",
+      "color": "#0f766e",
+      "desc_zh": "结构与对称：初等代数到群环域/抽象代数/代数几何",
+      "desc_en": "Structure & symmetry"
+    },
+    {
+      "id": "geometry",
+      "label_zh": "几何与拓扑",
+      "label_en": "Geometry & Topology",
+      "color": "#b45309",
+      "desc_zh": "形状与空间：几何/解析几何/微分几何/拓扑/流形",
+      "desc_en": "Shape & space"
+    },
+    {
+      "id": "number",
+      "label_zh": "数论",
+      "label_en": "Number Theory",
+      "color": "#be185d",
+      "desc_zh": "整数与素数：整除/同余/素数定理/模形式",
+      "desc_en": "Integers & primes"
+    },
+    {
+      "id": "discrete",
+      "label_zh": "离散数学",
+      "label_en": "Discrete",
+      "color": "#7c3aed",
+      "desc_zh": "可数对象：集合/逻辑/排列组合/图论/组合",
+      "desc_en": "Countable objects"
+    },
+    {
+      "id": "applied",
+      "label_zh": "应用与计算",
+      "label_en": "Applied & Computational",
+      "color": "#0369a1",
+      "desc_zh": "数学解决真实问题：概率统计/金融数学/计算数学/优化/信息论/控制论",
+      "desc_en": "Math solving real problems"
+    },
+    {
+      "id": "logic",
+      "label_zh": "逻辑与基础",
+      "label_en": "Logic & Foundations",
+      "color": "#475569",
+      "desc_zh": "数学的地基：集合论/数理逻辑/范畴论",
+      "desc_en": "Foundations"
+    }
+  ],
+  "MRMATH_COURSES": [
+    {
+      "id": "linalg",
+      "subjectId": "algebra",
+      "order": 1,
+      "label_zh": "线性代数",
+      "label_en": "Linear Algebra"
+    },
+    {
+      "id": "absalg",
+      "subjectId": "algebra",
+      "order": 2,
+      "label_zh": "抽象代数",
+      "label_en": "Abstract Algebra"
+    },
+    {
+      "id": "advalg",
+      "subjectId": "algebra",
+      "order": 3,
+      "label_zh": "高等代数",
+      "label_en": "Advanced Algebra"
+    },
+    {
+      "id": "calculus",
+      "subjectId": "analysis",
+      "order": 1,
+      "label_zh": "微积分",
+      "label_en": "Calculus"
+    },
+    {
+      "id": "realana",
+      "subjectId": "analysis",
+      "order": 2,
+      "label_zh": "实变函数",
+      "label_en": "Real Analysis"
+    },
+    {
+      "id": "complexana",
+      "subjectId": "analysis",
+      "order": 3,
+      "label_zh": "复变函数",
+      "label_en": "Complex Analysis"
+    },
+    {
+      "id": "funcana",
+      "subjectId": "analysis",
+      "order": 4,
+      "label_zh": "泛函分析",
+      "label_en": "Functional Analysis"
+    },
+    {
+      "id": "ode",
+      "subjectId": "analysis",
+      "order": 5,
+      "label_zh": "常微分方程",
+      "label_en": "ODE"
+    },
+    {
+      "id": "pde",
+      "subjectId": "analysis",
+      "order": 6,
+      "label_zh": "偏微分方程",
+      "label_en": "PDE"
+    },
+    {
+      "id": "prob",
+      "subjectId": "applied",
+      "order": 1,
+      "label_zh": "概率论与数理统计",
+      "label_en": "Probability & Statistics"
+    },
+    {
+      "id": "numerical",
+      "subjectId": "applied",
+      "order": 2,
+      "label_zh": "数值分析",
+      "label_en": "Numerical Analysis"
+    },
+    {
+      "id": "optim",
+      "subjectId": "applied",
+      "order": 3,
+      "label_zh": "运筹与优化",
+      "label_en": "Optimization & OR"
+    },
+    {
+      "id": "info",
+      "subjectId": "applied",
+      "order": 4,
+      "label_zh": "信息论",
+      "label_en": "Information Theory"
+    },
+    {
+      "id": "finmath",
+      "subjectId": "applied",
+      "order": 5,
+      "label_zh": "金融数学",
+      "label_en": "Financial Math"
+    },
+    {
+      "id": "analytic_geom",
+      "subjectId": "geometry",
+      "order": 1,
+      "label_zh": "解析几何",
+      "label_en": "Analytic Geometry"
+    },
+    {
+      "id": "diffgeom",
+      "subjectId": "geometry",
+      "order": 2,
+      "label_zh": "微分几何",
+      "label_en": "Differential Geometry"
+    },
+    {
+      "id": "topology",
+      "subjectId": "geometry",
+      "order": 3,
+      "label_zh": "拓扑学",
+      "label_en": "Topology"
+    },
+    {
+      "id": "elem_nt",
+      "subjectId": "number",
+      "order": 1,
+      "label_zh": "初等数论",
+      "label_en": "Elementary Number Theory"
+    },
+    {
+      "id": "analytic_nt",
+      "subjectId": "number",
+      "order": 2,
+      "label_zh": "解析数论",
+      "label_en": "Analytic Number Theory"
+    },
+    {
+      "id": "set_graph",
+      "subjectId": "discrete",
+      "order": 1,
+      "label_zh": "集合论与图论",
+      "label_en": "Sets & Graph Theory"
+    },
+    {
+      "id": "comb",
+      "subjectId": "discrete",
+      "order": 2,
+      "label_zh": "组合数学",
+      "label_en": "Combinatorics"
+    },
+    {
+      "id": "discmth",
+      "subjectId": "discrete",
+      "order": 3,
+      "label_zh": "离散数学",
+      "label_en": "Discrete Math"
+    },
+    {
+      "id": "mathlogic",
+      "subjectId": "logic",
+      "order": 1,
+      "label_zh": "数理逻辑",
+      "label_en": "Mathematical Logic"
+    },
+    {
+      "id": "category",
+      "subjectId": "logic",
+      "order": 2,
+      "label_zh": "范畴论",
+      "label_en": "Category Theory"
+    }
+  ],
+  "MRMATH_LENSES": [
+    {
+      "id": "finance",
+      "label_zh": "金融数学",
+      "label_en": "Finance",
+      "color": "#b45309",
+      "desc_zh": "定价·风险·利率·精算"
+    },
+    {
+      "id": "datascience",
+      "label_zh": "数据科学",
+      "label_en": "Data Science",
+      "color": "#0369a1",
+      "desc_zh": "统计推断·PCA·机器学习"
+    },
+    {
+      "id": "physics",
+      "label_zh": "物理数学",
+      "label_en": "Physics",
+      "color": "#0f766e",
+      "desc_zh": "力学·场论·波·量子"
+    },
+    {
+      "id": "design",
+      "label_zh": "设计数学",
+      "label_en": "Design",
+      "color": "#be185d",
+      "desc_zh": "对称·比例·周期造型"
+    },
+    {
+      "id": "programming",
+      "label_zh": "编程数学",
+      "label_en": "Programming",
+      "color": "#4f46e5",
+      "desc_zh": "算法·图形学·加密"
+    },
+    {
+      "id": "engineering",
+      "label_zh": "工程数学",
+      "label_en": "Engineering",
+      "color": "#7c3aed",
+      "desc_zh": "控制·信号·数值·优化"
+    },
+    {
+      "id": "bio",
+      "label_zh": "生命数学",
+      "label_en": "Life & Health",
+      "color": "#059669",
+      "desc_zh": "流行病学·生物统计·医学"
+    }
+  ],
+  "MRMATH_DIAGRAMS": {
+    "functionMachine": {
+      "zh": "<svg viewBox=\"0 0 320 160\" xmlns=\"http://www.w3.org/2000/svg\">\n      <rect x=\"10\" y=\"55\" width=\"90\" height=\"50\" rx=\"8\" fill=\"#eef2ff\" stroke=\"#4f46e5\" stroke-width=\"2\"/>\n      <text x=\"55\" y=\"85\" font-size=\"14\" fill=\"#4f46e5\" text-anchor=\"middle\" font-family=\"sans-serif\">f 机器</text>\n      <text x=\"35\" y=\"45\" font-size=\"13\" fill=\"#1f2937\" text-anchor=\"middle\" font-family=\"sans-serif\">输入 x</text>\n      <line x1=\"100\" y1=\"80\" x2=\"140\" y2=\"80\" stroke=\"#1f2937\" stroke-width=\"2\" marker-end=\"url(#ar)\"/>\n      <rect x=\"150\" y=\"55\" width=\"90\" height=\"50\" rx=\"8\" fill=\"#ecfdf5\" stroke=\"#5dcaa5\" stroke-width=\"2\"/>\n      <text x=\"195\" y=\"85\" font-size=\"14\" fill=\"#0f766e\" text-anchor=\"middle\" font-family=\"sans-serif\">输出 f(x)</text>\n      <line x1=\"240\" y1=\"80\" x2=\"280\" y2=\"80\" stroke=\"#1f2937\" stroke-width=\"2\" marker-end=\"url(#ar)\"/>\n      <text x=\"300\" y=\"85\" font-size=\"13\" fill=\"#1f2937\" text-anchor=\"middle\" font-family=\"sans-serif\">y</text>\n      <defs><marker id=\"ar\" markerWidth=\"8\" markerHeight=\"8\" refX=\"6\" refY=\"3\" orient=\"auto\"><path d=\"M0,0 L6,3 L0,6 Z\" fill=\"#1f2937\"/></marker></defs>\n    </svg>",
+      "en": "<svg viewBox=\"0 0 320 160\" xmlns=\"http://www.w3.org/2000/svg\">\n      <rect x=\"10\" y=\"55\" width=\"90\" height=\"50\" rx=\"8\" fill=\"#eef2ff\" stroke=\"#4f46e5\" stroke-width=\"2\"/>\n      <text x=\"55\" y=\"85\" font-size=\"14\" fill=\"#4f46e5\" text-anchor=\"middle\" font-family=\"sans-serif\">f machine</text>\n      <text x=\"35\" y=\"45\" font-size=\"13\" fill=\"#1f2937\" text-anchor=\"middle\" font-family=\"sans-serif\">input x</text>\n      <line x1=\"100\" y1=\"80\" x2=\"140\" y2=\"80\" stroke=\"#1f2937\" stroke-width=\"2\" marker-end=\"url(#ar)\"/>\n      <rect x=\"150\" y=\"55\" width=\"90\" height=\"50\" rx=\"8\" fill=\"#ecfdf5\" stroke=\"#5dcaa5\" stroke-width=\"2\"/>\n      <text x=\"195\" y=\"85\" font-size=\"14\" fill=\"#0f766e\" text-anchor=\"middle\" font-family=\"sans-serif\">output f(x)</text>\n      <line x1=\"240\" y1=\"80\" x2=\"280\" y2=\"80\" stroke=\"#1f2937\" stroke-width=\"2\" marker-end=\"url(#ar)\"/>\n      <text x=\"300\" y=\"85\" font-size=\"13\" fill=\"#1f2937\" text-anchor=\"middle\" font-family=\"sans-serif\">y</text>\n      <defs><marker id=\"ar\" markerWidth=\"8\" markerHeight=\"8\" refX=\"6\" refY=\"3\" orient=\"auto\"><path d=\"M0,0 L6,3 L0,6 Z\" fill=\"#1f2937\"/></marker></defs>\n    </svg>"
+    },
+    "limit": {
+      "zh": "<svg viewBox=\"0 0 320 160\" xmlns=\"http://www.w3.org/2000/svg\">\n      <line x1=\"20\" y1=\"130\" x2=\"300\" y2=\"130\" stroke=\"#cbd5e1\" stroke-width=\"1\"/>\n      <line x1=\"40\" y1=\"20\" x2=\"40\" y2=\"140\" stroke=\"#cbd5e1\" stroke-width=\"1\"/>\n      <path d=\"M40,120 C120,120 150,40 240,40\" fill=\"none\" stroke=\"#4f46e5\" stroke-width=\"2.5\"/>\n      <circle cx=\"240\" cy=\"40\" r=\"4\" fill=\"#ef9f27\"/>\n      <circle cx=\"200\" cy=\"58\" r=\"3\" fill=\"#4f46e5\"/><circle cx=\"218\" cy=\"48\" r=\"3\" fill=\"#4f46e5\"/><circle cx=\"230\" cy=\"43\" r=\"3\" fill=\"#4f46e5\"/>\n      <text x=\"250\" y=\"35\" font-size=\"12\" fill=\"#ef9f27\" font-family=\"sans-serif\">极限 L</text>\n      <text x=\"150\" y=\"150\" font-size=\"12\" fill=\"#1f2937\" text-anchor=\"middle\" font-family=\"sans-serif\">x 趋于 a，曲线无限逼近 L</text>\n    </svg>",
+      "en": "<svg viewBox=\"0 0 320 160\" xmlns=\"http://www.w3.org/2000/svg\">\n      <line x1=\"20\" y1=\"130\" x2=\"300\" y2=\"130\" stroke=\"#cbd5e1\" stroke-width=\"1\"/>\n      <line x1=\"40\" y1=\"20\" x2=\"40\" y2=\"140\" stroke=\"#cbd5e1\" stroke-width=\"1\"/>\n      <path d=\"M40,120 C120,120 150,40 240,40\" fill=\"none\" stroke=\"#4f46e5\" stroke-width=\"2.5\"/>\n      <circle cx=\"240\" cy=\"40\" r=\"4\" fill=\"#ef9f27\"/>\n      <circle cx=\"200\" cy=\"58\" r=\"3\" fill=\"#4f46e5\"/><circle cx=\"218\" cy=\"48\" r=\"3\" fill=\"#4f46e5\"/><circle cx=\"230\" cy=\"43\" r=\"3\" fill=\"#4f46e5\"/>\n      <text x=\"250\" y=\"35\" font-size=\"12\" fill=\"#ef9f27\" font-family=\"sans-serif\">limit L</text>\n      <text x=\"150\" y=\"150\" font-size=\"12\" fill=\"#1f2937\" text-anchor=\"middle\" font-family=\"sans-serif\">x approaches a, curve infinitely nears L</text>\n    </svg>"
+    },
+    "derivative": {
+      "zh": "<svg viewBox=\"0 0 320 160\" xmlns=\"http://www.w3.org/2000/svg\">\n      <line x1=\"20\" y1=\"130\" x2=\"300\" y2=\"130\" stroke=\"#cbd5e1\" stroke-width=\"1\"/>\n      <line x1=\"40\" y1=\"20\" x2=\"40\" y2=\"140\" stroke=\"#cbd5e1\" stroke-width=\"1\"/>\n      <path d=\"M40,120 Q160,110 280,40\" fill=\"none\" stroke=\"#4f46e5\" stroke-width=\"2.5\"/>\n      <circle cx=\"160\" cy=\"92\" r=\"5\" fill=\"#ef9f27\"/>\n      <line x1=\"110\" y1=\"120\" x2=\"220\" y2=\"62\" stroke=\"#0f766e\" stroke-width=\"2\"/>\n      <text x=\"225\" y=\"58\" font-size=\"12\" fill=\"#0f766e\" font-family=\"sans-serif\">切线</text>\n      <text x=\"150\" y=\"150\" font-size=\"12\" fill=\"#1f2937\" text-anchor=\"middle\" font-family=\"sans-serif\">切线斜率 = 瞬时变化率</text>\n    </svg>",
+      "en": "<svg viewBox=\"0 0 320 160\" xmlns=\"http://www.w3.org/2000/svg\">\n      <line x1=\"20\" y1=\"130\" x2=\"300\" y2=\"130\" stroke=\"#cbd5e1\" stroke-width=\"1\"/>\n      <line x1=\"40\" y1=\"20\" x2=\"40\" y2=\"140\" stroke=\"#cbd5e1\" stroke-width=\"1\"/>\n      <path d=\"M40,120 Q160,110 280,40\" fill=\"none\" stroke=\"#4f46e5\" stroke-width=\"2.5\"/>\n      <circle cx=\"160\" cy=\"92\" r=\"5\" fill=\"#ef9f27\"/>\n      <line x1=\"110\" y1=\"120\" x2=\"220\" y2=\"62\" stroke=\"#0f766e\" stroke-width=\"2\"/>\n      <text x=\"225\" y=\"58\" font-size=\"12\" fill=\"#0f766e\" font-family=\"sans-serif\">tangent</text>\n      <text x=\"150\" y=\"150\" font-size=\"12\" fill=\"#1f2937\" text-anchor=\"middle\" font-family=\"sans-serif\">slope of tangent = instantaneous rate</text>\n    </svg>"
+    },
+    "probability": {
+      "zh": "<svg viewBox=\"0 0 320 160\" xmlns=\"http://www.w3.org/2000/svg\">\n      <rect x=\"30\" y=\"20\" width=\"40\" height=\"110\" fill=\"#eef2ff\"/><rect x=\"80\" y=\"50\" width=\"40\" height=\"80\" fill=\"#c7d2fe\"/><rect x=\"130\" y=\"35\" width=\"40\" height=\"95\" fill=\"#a5b4fc\"/><rect x=\"180\" y=\"60\" width=\"40\" height=\"70\" fill=\"#c7d2fe\"/><rect x=\"230\" y=\"80\" width=\"40\" height=\"50\" fill=\"#eef2ff\"/>\n      <line x1=\"20\" y1=\"130\" x2=\"290\" y2=\"130\" stroke=\"#1f2937\" stroke-width=\"1\"/>\n      <text x=\"150\" y=\"150\" font-size=\"12\" fill=\"#1f2937\" text-anchor=\"middle\" font-family=\"sans-serif\">概率分布：可能结果及其可能性</text>\n    </svg>",
+      "en": "<svg viewBox=\"0 0 320 160\" xmlns=\"http://www.w3.org/2000/svg\">\n      <rect x=\"30\" y=\"20\" width=\"40\" height=\"110\" fill=\"#eef2ff\"/><rect x=\"80\" y=\"50\" width=\"40\" height=\"80\" fill=\"#c7d2fe\"/><rect x=\"130\" y=\"35\" width=\"40\" height=\"95\" fill=\"#a5b4fc\"/><rect x=\"180\" y=\"60\" width=\"40\" height=\"70\" fill=\"#c7d2fe\"/><rect x=\"230\" y=\"80\" width=\"40\" height=\"50\" fill=\"#eef2ff\"/>\n      <line x1=\"20\" y1=\"130\" x2=\"290\" y2=\"130\" stroke=\"#1f2937\" stroke-width=\"1\"/>\n      <text x=\"150\" y=\"150\" font-size=\"12\" fill=\"#1f2937\" text-anchor=\"middle\" font-family=\"sans-serif\">distribution: outcomes and their likelihood</text>\n    </svg>"
+    },
+    "vector": {
+      "zh": "<svg viewBox=\"0 0 320 160\" xmlns=\"http://www.w3.org/2000/svg\">\n      <line x1=\"20\" y1=\"140\" x2=\"300\" y2=\"140\" stroke=\"#cbd5e1\" stroke-width=\"1\"/>\n      <line x1=\"40\" y1=\"20\" x2=\"40\" y2=\"150\" stroke=\"#cbd5e1\" stroke-width=\"1\"/>\n      <line x1=\"40\" y1=\"120\" x2=\"200\" y2=\"50\" stroke=\"#4f46e5\" stroke-width=\"2.5\" marker-end=\"url(#ar2)\"/>\n      <text x=\"120\" y=\"75\" font-size=\"12\" fill=\"#4f46e5\" font-family=\"sans-serif\">v = (Δx, Δy)</text>\n      <defs><marker id=\"ar2\" markerWidth=\"9\" markerHeight=\"9\" refX=\"6\" refY=\"3\" orient=\"auto\"><path d=\"M0,0 L6,3 L0,6 Z\" fill=\"#4f46e5\"/></marker></defs>\n    </svg>",
+      "en": "<svg viewBox=\"0 0 320 160\" xmlns=\"http://www.w3.org/2000/svg\">\n      <line x1=\"20\" y1=\"140\" x2=\"300\" y2=\"140\" stroke=\"#cbd5e1\" stroke-width=\"1\"/>\n      <line x1=\"40\" y1=\"20\" x2=\"40\" y2=\"150\" stroke=\"#cbd5e1\" stroke-width=\"1\"/>\n      <line x1=\"40\" y1=\"120\" x2=\"200\" y2=\"50\" stroke=\"#4f46e5\" stroke-width=\"2.5\" marker-end=\"url(#ar2)\"/>\n      <text x=\"120\" y=\"75\" font-size=\"12\" fill=\"#4f46e5\" font-family=\"sans-serif\">v = (Δx, Δy)</text>\n      <defs><marker id=\"ar2\" markerWidth=\"9\" markerHeight=\"9\" refX=\"6\" refY=\"3\" orient=\"auto\"><path d=\"M0,0 L6,3 L0,6 Z\" fill=\"#4f46e5\"/></marker></defs>\n    </svg>"
+    },
+    "matrix": {
+      "zh": "<svg viewBox=\"0 0 320 170\" xmlns=\"http://www.w3.org/2000/svg\">\n      <g stroke=\"#cbd5e1\" stroke-width=\"1\">\n        <line x1=\"40\" y1=\"100\" x2=\"130\" y2=\"40\"/><line x1=\"90\" y1=\"120\" x2=\"180\" y2=\"60\"/><line x1=\"140\" y1=\"140\" x2=\"230\" y2=\"80\"/>\n        <line x1=\"40\" y1=\"100\" x2=\"140\" y2=\"140\"/><line x1=\"90\" y1=\"120\" x2=\"190\" y2=\"160\"/><line x1=\"130\" y1=\"40\" x2=\"230\" y2=\"80\"/>\n      </g>\n      <g stroke=\"#4f46e5\" stroke-width=\"2.5\" fill=\"none\">\n        <path d=\"M40,100 L180,60 L230,80 L90,120 Z\" opacity=\"0.85\"/>\n      </g>\n      <text x=\"150\" y=\"160\" font-size=\"12\" fill=\"#1f2937\" text-anchor=\"middle\" font-family=\"sans-serif\">矩阵 = 把方格网整体拉伸/旋转/错切</text>\n    </svg>",
+      "en": "<svg viewBox=\"0 0 320 170\" xmlns=\"http://www.w3.org/2000/svg\">\n      <g stroke=\"#cbd5e1\" stroke-width=\"1\">\n        <line x1=\"40\" y1=\"100\" x2=\"130\" y2=\"40\"/><line x1=\"90\" y1=\"120\" x2=\"180\" y2=\"60\"/><line x1=\"140\" y1=\"140\" x2=\"230\" y2=\"80\"/>\n        <line x1=\"40\" y1=\"100\" x2=\"140\" y2=\"140\"/><line x1=\"90\" y1=\"120\" x2=\"190\" y2=\"160\"/><line x1=\"130\" y1=\"40\" x2=\"230\" y2=\"80\"/>\n      </g>\n      <g stroke=\"#4f46e5\" stroke-width=\"2.5\" fill=\"none\">\n        <path d=\"M40,100 L180,60 L230,80 L90,120 Z\" opacity=\"0.85\"/>\n      </g>\n      <text x=\"150\" y=\"160\" font-size=\"12\" fill=\"#1f2937\" text-anchor=\"middle\" font-family=\"sans-serif\">matrix = stretch / rotate / shear the whole grid</text>\n    </svg>"
+    },
+    "integral": {
+      "zh": "<svg viewBox=\"0 0 320 170\" xmlns=\"http://www.w3.org/2000/svg\">\n      <line x1=\"30\" y1=\"140\" x2=\"300\" y2=\"140\" stroke=\"#cbd5e1\" stroke-width=\"1\"/>\n      <line x1=\"40\" y1=\"20\" x2=\"40\" y2=\"150\" stroke=\"#cbd5e1\" stroke-width=\"1\"/>\n      <path d=\"M40,140 Q160,30 280,60\" fill=\"none\" stroke=\"#4f46e5\" stroke-width=\"2.5\"/>\n      <path d=\"M120,110 Q160,78 200,82 L200,140 L120,140 Z\" fill=\"#eef2ff\" stroke=\"#4f46e5\" stroke-width=\"1\" opacity=\"0.75\"/>\n      <line x1=\"120\" y1=\"140\" x2=\"120\" y2=\"110\" stroke=\"#ef9f27\" stroke-width=\"1.5\"/>\n      <line x1=\"200\" y1=\"140\" x2=\"200\" y2=\"82\" stroke=\"#ef9f27\" stroke-width=\"1.5\"/>\n      <text x=\"160\" y=\"162\" font-size=\"12\" fill=\"#1f2937\" text-anchor=\"middle\" font-family=\"sans-serif\">积分 = 曲线下面积（从 a 到 b 的累积）</text>\n    </svg>",
+      "en": "<svg viewBox=\"0 0 320 170\" xmlns=\"http://www.w3.org/2000/svg\">\n      <line x1=\"30\" y1=\"140\" x2=\"300\" y2=\"140\" stroke=\"#cbd5e1\" stroke-width=\"1\"/>\n      <line x1=\"40\" y1=\"20\" x2=\"40\" y2=\"150\" stroke=\"#cbd5e1\" stroke-width=\"1\"/>\n      <path d=\"M40,140 Q160,30 280,60\" fill=\"none\" stroke=\"#4f46e5\" stroke-width=\"2.5\"/>\n      <path d=\"M120,110 Q160,78 200,82 L200,140 L120,140 Z\" fill=\"#eef2ff\" stroke=\"#4f46e5\" stroke-width=\"1\" opacity=\"0.75\"/>\n      <line x1=\"120\" y1=\"140\" x2=\"120\" y2=\"110\" stroke=\"#ef9f27\" stroke-width=\"1.5\"/>\n      <line x1=\"200\" y1=\"140\" x2=\"200\" y2=\"82\" stroke=\"#ef9f27\" stroke-width=\"1.5\"/>\n      <text x=\"160\" y=\"162\" font-size=\"12\" fill=\"#1f2937\" text-anchor=\"middle\" font-family=\"sans-serif\">integral = area under the curve (accumulated a→b)</text>\n    </svg>"
+    },
+    "trigonometry": {
+      "zh": "<svg viewBox=\"0 0 320 170\" xmlns=\"http://www.w3.org/2000/svg\">\n      <circle cx=\"110\" cy=\"85\" r=\"55\" fill=\"#eef2ff\" stroke=\"#4f46e5\" stroke-width=\"2\"/>\n      <line x1=\"45\" y1=\"85\" x2=\"185\" y2=\"85\" stroke=\"#cbd5e1\" stroke-width=\"1\"/>\n      <line x1=\"110\" y1=\"22\" x2=\"110\" y2=\"148\" stroke=\"#cbd5e1\" stroke-width=\"1\"/>\n      <line x1=\"110\" y1=\"85\" x2=\"155\" y2=\"54\" stroke=\"#ef9f27\" stroke-width=\"2.5\"/>\n      <line x1=\"155\" y1=\"54\" x2=\"155\" y2=\"85\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-dasharray=\"4\"/>\n      <line x1=\"110\" y1=\"54\" x2=\"155\" y2=\"54\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-dasharray=\"4\"/>\n      <text x=\"120\" y=\"100\" font-size=\"11\" fill=\"#ef9f27\" font-family=\"sans-serif\">r=1</text>\n      <text x=\"158\" y=\"72\" font-size=\"11\" fill=\"#0f766e\" font-family=\"sans-serif\">sin θ</text>\n      <text x=\"118\" y=\"76\" font-size=\"11\" fill=\"#0f766e\" font-family=\"sans-serif\">cos θ</text>\n      <text x=\"195\" y=\"155\" font-size=\"12\" fill=\"#1f2937\" text-anchor=\"middle\" font-family=\"sans-serif\">单位圆：角度 → 横/纵投影即 cos / sin</text>\n    </svg>",
+      "en": "<svg viewBox=\"0 0 320 170\" xmlns=\"http://www.w3.org/2000/svg\">\n      <circle cx=\"110\" cy=\"85\" r=\"55\" fill=\"#eef2ff\" stroke=\"#4f46e5\" stroke-width=\"2\"/>\n      <line x1=\"45\" y1=\"85\" x2=\"185\" y2=\"85\" stroke=\"#cbd5e1\" stroke-width=\"1\"/>\n      <line x1=\"110\" y1=\"22\" x2=\"110\" y2=\"148\" stroke=\"#cbd5e1\" stroke-width=\"1\"/>\n      <line x1=\"110\" y1=\"85\" x2=\"155\" y2=\"54\" stroke=\"#ef9f27\" stroke-width=\"2.5\"/>\n      <line x1=\"155\" y1=\"54\" x2=\"155\" y2=\"85\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-dasharray=\"4\"/>\n      <line x1=\"110\" y1=\"54\" x2=\"155\" y2=\"54\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-dasharray=\"4\"/>\n      <text x=\"120\" y=\"100\" font-size=\"11\" fill=\"#ef9f27\" font-family=\"sans-serif\">r=1</text>\n      <text x=\"158\" y=\"72\" font-size=\"11\" fill=\"#0f766e\" font-family=\"sans-serif\">sin θ</text>\n      <text x=\"118\" y=\"76\" font-size=\"11\" fill=\"#0f766e\" font-family=\"sans-serif\">cos θ</text>\n      <text x=\"195\" y=\"155\" font-size=\"12\" fill=\"#1f2937\" text-anchor=\"middle\" font-family=\"sans-serif\">unit circle: angle → x/y projection is cos / sin</text>\n    </svg>"
+    },
+    "statistics": {
+      "zh": "<svg viewBox=\"0 0 320 170\" xmlns=\"http://www.w3.org/2000/svg\">\n      <line x1=\"30\" y1=\"140\" x2=\"290\" y2=\"140\" stroke=\"#cbd5e1\" stroke-width=\"1\"/>\n      <path d=\"M40,140 C100,140 120,40 160,40 C200,40 220,140 280,140\" fill=\"none\" stroke=\"#4f46e5\" stroke-width=\"2.5\"/>\n      <path d=\"M120,140 C138,140 148,55 160,40 C172,55 182,140 200,140 Z\" fill=\"#eef2ff\" stroke=\"#4f46e5\" opacity=\"0.6\"/>\n      <line x1=\"160\" y1=\"40\" x2=\"160\" y2=\"140\" stroke=\"#ef9f27\" stroke-width=\"1.5\"/>\n      <text x=\"160\" y=\"20\" font-size=\"12\" fill=\"#ef9f27\" text-anchor=\"middle\" font-family=\"sans-serif\">μ</text>\n      <text x=\"160\" y=\"162\" font-size=\"12\" fill=\"#1f2937\" text-anchor=\"middle\" font-family=\"sans-serif\">正态分布：μ 定中心，σ 定胖瘦</text>\n    </svg>",
+      "en": "<svg viewBox=\"0 0 320 170\" xmlns=\"http://www.w3.org/2000/svg\">\n      <line x1=\"30\" y1=\"140\" x2=\"290\" y2=\"140\" stroke=\"#cbd5e1\" stroke-width=\"1\"/>\n      <path d=\"M40,140 C100,140 120,40 160,40 C200,40 220,140 280,140\" fill=\"none\" stroke=\"#4f46e5\" stroke-width=\"2.5\"/>\n      <path d=\"M120,140 C138,140 148,55 160,40 C172,55 182,140 200,140 Z\" fill=\"#eef2ff\" stroke=\"#4f46e5\" opacity=\"0.6\"/>\n      <line x1=\"160\" y1=\"40\" x2=\"160\" y2=\"140\" stroke=\"#ef9f27\" stroke-width=\"1.5\"/>\n      <text x=\"160\" y=\"20\" font-size=\"12\" fill=\"#ef9f27\" text-anchor=\"middle\" font-family=\"sans-serif\">μ</text>\n      <text x=\"160\" y=\"162\" font-size=\"12\" fill=\"#1f2937\" text-anchor=\"middle\" font-family=\"sans-serif\">normal: μ centers, σ sets spread</text>\n    </svg>"
+    },
+    "complex": {
+      "zh": "<svg viewBox=\"0 0 320 170\" xmlns=\"http://www.w3.org/2000/svg\">\n      <line x1=\"30\" y1=\"120\" x2=\"290\" y2=\"120\" stroke=\"#cbd5e1\" stroke-width=\"1\"/>\n      <line x1=\"120\" y1=\"20\" x2=\"120\" y2=\"150\" stroke=\"#cbd5e1\" stroke-width=\"1\"/>\n      <line x1=\"120\" y1=\"120\" x2=\"220\" y2=\"60\" stroke=\"#4f46e5\" stroke-width=\"2.5\" marker-end=\"url(#ar3)\"/>\n      <line x1=\"220\" y1=\"60\" x2=\"220\" y2=\"120\" stroke=\"#0f766e\" stroke-width=\"1.5\" stroke-dasharray=\"4\"/>\n      <line x1=\"120\" y1=\"120\" x2=\"220\" y2=\"120\" stroke=\"#0f766e\" stroke-width=\"1.5\" stroke-dasharray=\"4\"/>\n      <text x=\"165\" y=\"100\" font-size=\"12\" fill=\"#0f766e\" font-family=\"sans-serif\">a</text>\n      <text x=\"228\" y=\"92\" font-size=\"12\" fill=\"#0f766e\" font-family=\"sans-serif\">b</text>\n      <text x=\"223\" y=\"56\" font-size=\"12\" fill=\"#4f46e5\" font-family=\"sans-serif\">z=a+bi</text>\n      <text x=\"160\" y=\"162\" font-size=\"12\" fill=\"#1f2937\" text-anchor=\"middle\" font-family=\"sans-serif\">复平面：横轴实部，纵轴虚部</text>\n      <defs><marker id=\"ar3\" markerWidth=\"9\" markerHeight=\"9\" refX=\"6\" refY=\"3\" orient=\"auto\"><path d=\"M0,0 L6,3 L0,6 Z\" fill=\"#4f46e5\"/></marker></defs>\n    </svg>",
+      "en": "<svg viewBox=\"0 0 320 170\" xmlns=\"http://www.w3.org/2000/svg\">\n      <line x1=\"30\" y1=\"120\" x2=\"290\" y2=\"120\" stroke=\"#cbd5e1\" stroke-width=\"1\"/>\n      <line x1=\"120\" y1=\"20\" x2=\"120\" y2=\"150\" stroke=\"#cbd5e1\" stroke-width=\"1\"/>\n      <line x1=\"120\" y1=\"120\" x2=\"220\" y2=\"60\" stroke=\"#4f46e5\" stroke-width=\"2.5\" marker-end=\"url(#ar3)\"/>\n      <line x1=\"220\" y1=\"60\" x2=\"220\" y2=\"120\" stroke=\"#0f766e\" stroke-width=\"1.5\" stroke-dasharray=\"4\"/>\n      <line x1=\"120\" y1=\"120\" x2=\"220\" y2=\"120\" stroke=\"#0f766e\" stroke-width=\"1.5\" stroke-dasharray=\"4\"/>\n      <text x=\"165\" y=\"100\" font-size=\"12\" fill=\"#0f766e\" font-family=\"sans-serif\">a</text>\n      <text x=\"228\" y=\"92\" font-size=\"12\" fill=\"#0f766e\" font-family=\"sans-serif\">b</text>\n      <text x=\"223\" y=\"56\" font-size=\"12\" fill=\"#4f46e5\" font-family=\"sans-serif\">z=a+bi</text>\n      <text x=\"160\" y=\"162\" font-size=\"12\" fill=\"#1f2937\" text-anchor=\"middle\" font-family=\"sans-serif\">complex plane: x real, y imaginary</text>\n      <defs><marker id=\"ar3\" markerWidth=\"9\" markerHeight=\"9\" refX=\"6\" refY=\"3\" orient=\"auto\"><path d=\"M0,0 L6,3 L0,6 Z\" fill=\"#4f46e5\"/></marker></defs>\n    </svg>"
+    },
+    "linearEquation": {
+      "zh": "<svg viewBox=\"0 0 320 170\" xmlns=\"http://www.w3.org/2000/svg\">\n      <rect x=\"80\" y=\"16\" width=\"160\" height=\"34\" rx=\"8\" fill=\"#eef2ff\" stroke=\"#4f46e5\" stroke-width=\"2\"/>\n      <text x=\"160\" y=\"38\" font-size=\"16\" fill=\"#4f46e5\" text-anchor=\"middle\" font-family=\"sans-serif\">2x + 1 = 5</text>\n      <line x1=\"160\" y1=\"50\" x2=\"160\" y2=\"64\" stroke=\"#1f2937\" stroke-width=\"2\" marker-end=\"url(#la)\"/>\n      <rect x=\"80\" y=\"68\" width=\"160\" height=\"34\" rx=\"8\" fill=\"#fff\" stroke=\"#94a3b8\" stroke-width=\"1.5\"/>\n      <text x=\"160\" y=\"90\" font-size=\"14\" fill=\"#1f2937\" text-anchor=\"middle\" font-family=\"sans-serif\">2x = 4　（两边减 1）</text>\n      <line x1=\"160\" y1=\"102\" x2=\"160\" y2=\"116\" stroke=\"#1f2937\" stroke-width=\"2\" marker-end=\"url(#la)\"/>\n      <rect x=\"80\" y=\"120\" width=\"160\" height=\"34\" rx=\"8\" fill=\"#fff8ec\" stroke=\"#ef9f27\" stroke-width=\"2\"/>\n      <text x=\"160\" y=\"142\" font-size=\"16\" font-weight=\"700\" fill=\"#7a4d05\" text-anchor=\"middle\" font-family=\"sans-serif\">x = 2　（两边除以 2）</text>\n      <defs><marker id=\"la\" markerWidth=\"8\" markerHeight=\"8\" refX=\"6\" refY=\"3\" orient=\"auto\"><path d=\"M0,0 L6,3 L0,6 Z\" fill=\"#1f2937\"/></marker></defs>\n    </svg>",
+      "en": "<svg viewBox=\"0 0 320 170\" xmlns=\"http://www.w3.org/2000/svg\">\n      <rect x=\"80\" y=\"16\" width=\"160\" height=\"34\" rx=\"8\" fill=\"#eef2ff\" stroke=\"#4f46e5\" stroke-width=\"2\"/>\n      <text x=\"160\" y=\"38\" font-size=\"16\" fill=\"#4f46e5\" text-anchor=\"middle\" font-family=\"sans-serif\">2x + 1 = 5</text>\n      <line x1=\"160\" y1=\"50\" x2=\"160\" y2=\"64\" stroke=\"#1f2937\" stroke-width=\"2\" marker-end=\"url(#la)\"/>\n      <rect x=\"80\" y=\"68\" width=\"160\" height=\"34\" rx=\"8\" fill=\"#fff\" stroke=\"#94a3b8\" stroke-width=\"1.5\"/>\n      <text x=\"160\" y=\"90\" font-size=\"14\" fill=\"#1f2937\" text-anchor=\"middle\" font-family=\"sans-serif\">2x = 4　(subtract 1 both sides)</text>\n      <line x1=\"160\" y1=\"102\" x2=\"160\" y2=\"116\" stroke=\"#1f2937\" stroke-width=\"2\" marker-end=\"url(#la)\"/>\n      <rect x=\"80\" y=\"120\" width=\"160\" height=\"34\" rx=\"8\" fill=\"#fff8ec\" stroke=\"#ef9f27\" stroke-width=\"2\"/>\n      <text x=\"160\" y=\"142\" font-size=\"16\" font-weight=\"700\" fill=\"#7a4d05\" text-anchor=\"middle\" font-family=\"sans-serif\">x = 2　(divide by 2 both sides)</text>\n      <defs><marker id=\"la\" markerWidth=\"8\" markerHeight=\"8\" refX=\"6\" refY=\"3\" orient=\"auto\"><path d=\"M0,0 L6,3 L0,6 Z\" fill=\"#1f2937\"/></marker></defs>\n    </svg>"
+    },
+    "modCircle": {
+      "zh": "<svg viewBox=\"0 0 320 170\" xmlns=\"http://www.w3.org/2000/svg\">\n      <circle cx=\"160\" cy=\"88\" r=\"58\" fill=\"#fdf2f8\" stroke=\"#be185d\" stroke-width=\"2\"/>\n      <text x=\"160\" y=\"30\" font-size=\"13\" fill=\"#be185d\" text-anchor=\"middle\" font-family=\"sans-serif\">0 1 2 3 4（模 5 绕圈）</text>\n      <text x=\"222\" y=\"93\" font-size=\"16\" fill=\"#be185d\" text-anchor=\"middle\" font-family=\"sans-serif\">0</text>\n      <text x=\"160\" y=\"34\" font-size=\"16\" fill=\"#be185d\" text-anchor=\"middle\" font-family=\"sans-serif\">1</text>\n      <text x=\"98\" y=\"93\" font-size=\"16\" fill=\"#be185d\" text-anchor=\"middle\" font-family=\"sans-serif\">4</text>\n      <text x=\"160\" y=\"150\" font-size=\"16\" fill=\"#be185d\" text-anchor=\"middle\" font-family=\"sans-serif\">3</text>\n      <text x=\"205\" y=\"132\" font-size=\"16\" fill=\"#be185d\" text-anchor=\"middle\" font-family=\"sans-serif\">2</text>\n    </svg>",
+      "en": "<svg viewBox=\"0 0 320 170\" xmlns=\"http://www.w3.org/2000/svg\">\n      <circle cx=\"160\" cy=\"88\" r=\"58\" fill=\"#fdf2f8\" stroke=\"#be185d\" stroke-width=\"2\"/>\n      <text x=\"160\" y=\"30\" font-size=\"12\" fill=\"#be185d\" text-anchor=\"middle\" font-family=\"sans-serif\">0 1 2 3 4 (mod 5, wraps)</text>\n      <text x=\"222\" y=\"93\" font-size=\"16\" fill=\"#be185d\" text-anchor=\"middle\" font-family=\"sans-serif\">0</text>\n      <text x=\"160\" y=\"34\" font-size=\"16\" fill=\"#be185d\" text-anchor=\"middle\" font-family=\"sans-serif\">1</text>\n      <text x=\"98\" y=\"93\" font-size=\"16\" fill=\"#be185d\" text-anchor=\"middle\" font-family=\"sans-serif\">4</text>\n      <text x=\"160\" y=\"150\" font-size=\"16\" fill=\"#be185d\" text-anchor=\"middle\" font-family=\"sans-serif\">3</text>\n      <text x=\"205\" y=\"132\" font-size=\"16\" fill=\"#be185d\" text-anchor=\"middle\" font-family=\"sans-serif\">2</text>\n    </svg>"
+    },
+    "venn": {
+      "zh": "<svg viewBox=\"0 0 320 170\" xmlns=\"http://www.w3.org/2000/svg\">\n      <circle cx=\"125\" cy=\"88\" r=\"55\" fill=\"#4f46e522\" stroke=\"#4f46e5\" stroke-width=\"2\"/>\n      <circle cx=\"195\" cy=\"88\" r=\"55\" fill=\"#0f766e22\" stroke=\"#0f766e\" stroke-width=\"2\"/>\n      <text x=\"105\" y=\"83\" font-size=\"14\" fill=\"#4f46e5\" font-family=\"sans-serif\">A</text>\n      <text x=\"215\" y=\"83\" font-size=\"14\" fill=\"#0f766e\" font-family=\"sans-serif\">B</text>\n      <text x=\"160\" y=\"93\" font-size=\"13\" fill=\"#1f2937\" text-anchor=\"middle\" font-family=\"sans-serif\">A∩B</text>\n    </svg>",
+      "en": "<svg viewBox=\"0 0 320 170\" xmlns=\"http://www.w3.org/2000/svg\">\n      <circle cx=\"125\" cy=\"88\" r=\"55\" fill=\"#4f46e522\" stroke=\"#4f46e5\" stroke-width=\"2\"/>\n      <circle cx=\"195\" cy=\"88\" r=\"55\" fill=\"#0f766e22\" stroke=\"#0f766e\" stroke-width=\"2\"/>\n      <text x=\"105\" y=\"83\" font-size=\"14\" fill=\"#4f46e5\" font-family=\"sans-serif\">A</text>\n      <text x=\"215\" y=\"83\" font-size=\"14\" fill=\"#0f766e\" font-family=\"sans-serif\">B</text>\n      <text x=\"160\" y=\"93\" font-size=\"13\" fill=\"#1f2937\" text-anchor=\"middle\" font-family=\"sans-serif\">A∩B</text>\n    </svg>"
+    },
+    "truthTable": {
+      "zh": "<svg viewBox=\"0 0 320 150\" xmlns=\"http://www.w3.org/2000/svg\">\n      <rect x=\"40\" y=\"28\" width=\"58\" height=\"28\" fill=\"#eef2ff\" stroke=\"#4f46e5\"/><text x=\"69\" y=\"47\" font-size=\"14\" fill=\"#4f46e5\" text-anchor=\"middle\" font-family=\"sans-serif\">p</text>\n      <rect x=\"118\" y=\"28\" width=\"58\" height=\"28\" fill=\"#eef2ff\" stroke=\"#4f46e5\"/><text x=\"147\" y=\"47\" font-size=\"14\" fill=\"#4f46e5\" text-anchor=\"middle\" font-family=\"sans-serif\">q</text>\n      <rect x=\"196\" y=\"28\" width=\"84\" height=\"28\" fill=\"#fef3c7\" stroke=\"#ef9f27\"/><text x=\"238\" y=\"47\" font-size=\"14\" fill=\"#7a4d05\" text-anchor=\"middle\" font-family=\"sans-serif\">p∧q</text>\n      <text x=\"69\" y=\"80\" font-size=\"13\" fill=\"#1f2937\" text-anchor=\"middle\" font-family=\"sans-serif\">T T → T</text>\n      <text x=\"69\" y=\"100\" font-size=\"13\" fill=\"#1f2937\" text-anchor=\"middle\" font-family=\"sans-serif\">T F → F</text>\n      <text x=\"69\" y=\"120\" font-size=\"13\" fill=\"#1f2937\" text-anchor=\"middle\" font-family=\"sans-serif\">F · → F</text>\n    </svg>",
+      "en": "<svg viewBox=\"0 0 320 150\" xmlns=\"http://www.w3.org/2000/svg\">\n      <rect x=\"40\" y=\"28\" width=\"58\" height=\"28\" fill=\"#eef2ff\" stroke=\"#4f46e5\"/><text x=\"69\" y=\"47\" font-size=\"14\" fill=\"#4f46e5\" text-anchor=\"middle\" font-family=\"sans-serif\">p</text>\n      <rect x=\"118\" y=\"28\" width=\"58\" height=\"28\" fill=\"#eef2ff\" stroke=\"#4f46e5\"/><text x=\"147\" y=\"47\" font-size=\"14\" fill=\"#4f46e5\" text-anchor=\"middle\" font-family=\"sans-serif\">q</text>\n      <rect x=\"196\" y=\"28\" width=\"84\" height=\"28\" fill=\"#fef3c7\" stroke=\"#ef9f27\"/><text x=\"238\" y=\"47\" font-size=\"14\" fill=\"#7a4d05\" text-anchor=\"middle\" font-family=\"sans-serif\">p∧q</text>\n      <text x=\"69\" y=\"80\" font-size=\"13\" fill=\"#1f2937\" text-anchor=\"middle\" font-family=\"sans-serif\">T T → T</text>\n      <text x=\"69\" y=\"100\" font-size=\"13\" fill=\"#1f2937\" text-anchor=\"middle\" font-family=\"sans-serif\">T F → F</text>\n      <text x=\"69\" y=\"120\" font-size=\"13\" fill=\"#1f2937\" text-anchor=\"middle\" font-family=\"sans-serif\">F · → F</text>\n    </svg>"
+    },
+    "eigenvector": {
+      "zh": "<svg viewBox=\"0 0 320 170\" xmlns=\"http://www.w3.org/2000/svg\">\n      <line x1=\"20\" y1=\"88\" x2=\"300\" y2=\"88\" stroke=\"#cbd5e1\"/><line x1=\"160\" y1=\"15\" x2=\"160\" y2=\"155\" stroke=\"#cbd5e1\"/>\n      <line x1=\"40\" y1=\"88\" x2=\"260\" y2=\"88\" stroke=\"#fca5a5\" stroke-width=\"2\" stroke-dasharray=\"4 3\"/>\n      <line x1=\"160\" y1=\"88\" x2=\"232\" y2=\"56\" stroke=\"#4f46e5\" stroke-width=\"2.5\"/><text x=\"238\" y=\"53\" font-size=\"13\" fill=\"#4f46e5\" font-family=\"sans-serif\">v</text>\n      <text x=\"40\" y=\"80\" font-size=\"12\" fill=\"#ef4444\" font-family=\"sans-serif\">特征方向：方向不变，只拉长 λ 倍</text>\n    </svg>",
+      "en": "<svg viewBox=\"0 0 320 170\" xmlns=\"http://www.w3.org/2000/svg\">\n      <line x1=\"20\" y1=\"88\" x2=\"300\" y2=\"88\" stroke=\"#cbd5e1\"/><line x1=\"160\" y1=\"15\" x2=\"160\" y2=\"155\" stroke=\"#cbd5e1\"/>\n      <line x1=\"40\" y1=\"88\" x2=\"260\" y2=\"88\" stroke=\"#fca5a5\" stroke-width=\"2\" stroke-dasharray=\"4 3\"/>\n      <line x1=\"160\" y1=\"88\" x2=\"232\" y2=\"56\" stroke=\"#4f46e5\" stroke-width=\"2.5\"/><text x=\"238\" y=\"53\" font-size=\"13\" fill=\"#4f46e5\" font-family=\"sans-serif\">v</text>\n      <text x=\"40\" y=\"80\" font-size=\"12\" fill=\"#ef4444\" font-family=\"sans-serif\">eigen-direction: fixed, stretched by λ</text>\n    </svg>"
+    },
+    "measureBar": {
+      "zh": "<svg viewBox=\"0 0 320 150\" xmlns=\"http://www.w3.org/2000/svg\">\n      <line x1=\"30\" y1=\"70\" x2=\"290\" y2=\"70\" stroke=\"#cbd5e1\"/>\n      <rect x=\"70\" y=\"58\" width=\"90\" height=\"24\" fill=\"#4f46e533\" stroke=\"#4f46e5\" stroke-width=\"2\"/>\n      <rect x=\"180\" y=\"58\" width=\"70\" height=\"24\" fill=\"#0f766e33\" stroke=\"#0f766e\" stroke-width=\"2\"/>\n      <text x=\"30\" y=\"90\" font-size=\"11\" fill=\"#94a3b8\" font-family=\"sans-serif\">0</text>\n      <text x=\"285\" y=\"90\" font-size=\"11\" fill=\"#94a3b8\" font-family=\"sans-serif\">10</text>\n      <text x=\"115\" y=\"45\" font-size=\"12\" fill=\"#4f46e5\" text-anchor=\"middle\" font-family=\"sans-serif\">长度 = 测度</text>\n    </svg>",
+      "en": "<svg viewBox=\"0 0 320 150\" xmlns=\"http://www.w3.org/2000/svg\">\n      <line x1=\"30\" y1=\"70\" x2=\"290\" y2=\"70\" stroke=\"#cbd5e1\"/>\n      <rect x=\"70\" y=\"58\" width=\"90\" height=\"24\" fill=\"#4f46e533\" stroke=\"#4f46e5\" stroke-width=\"2\"/>\n      <rect x=\"180\" y=\"58\" width=\"70\" height=\"24\" fill=\"#0f766e33\" stroke=\"#0f766e\" stroke-width=\"2\"/>\n      <text x=\"30\" y=\"90\" font-size=\"11\" fill=\"#94a3b8\" font-family=\"sans-serif\">0</text>\n      <text x=\"285\" y=\"90\" font-size=\"11\" fill=\"#94a3b8\" font-family=\"sans-serif\">10</text>\n      <text x=\"115\" y=\"45\" font-size=\"12\" fill=\"#4f46e5\" text-anchor=\"middle\" font-family=\"sans-serif\">length = measure</text>\n    </svg>"
+    },
+    "set": {
+      "zh": "<svg viewBox=\"0 0 320 160\" xmlns=\"http://www.w3.org/2000/svg\">\n      <circle cx=\"160\" cy=\"85\" r=\"62\" fill=\"#eef2ff\" stroke=\"#4f46e5\" stroke-width=\"2\"/>\n      <text x=\"160\" y=\"40\" font-size=\"14\" fill=\"#4f46e5\" text-anchor=\"middle\" font-family=\"sans-serif\">集合 S</text>\n      <circle cx=\"135\" cy=\"85\" r=\"9\" fill=\"#4f46e5\"/>\n      <circle cx=\"175\" cy=\"70\" r=\"9\" fill=\"#0f766e\"/>\n      <circle cx=\"180\" cy=\"105\" r=\"9\" fill=\"#5dcaa5\"/>\n      <circle cx=\"145\" cy=\"110\" r=\"9\" fill=\"#94a3b8\"/>\n      <text x=\"135\" y=\"89\" font-size=\"11\" fill=\"#fff\" text-anchor=\"middle\" font-family=\"sans-serif\">a</text>\n      <text x=\"175\" y=\"74\" font-size=\"11\" fill=\"#fff\" text-anchor=\"middle\" font-family=\"sans-serif\">b</text>\n      <text x=\"180\" y=\"109\" font-size=\"11\" fill=\"#fff\" text-anchor=\"middle\" font-family=\"sans-serif\">c</text>\n      <text x=\"145\" y=\"114\" font-size=\"11\" fill=\"#fff\" text-anchor=\"middle\" font-family=\"sans-serif\">d</text>\n      <rect x=\"245\" y=\"70\" width=\"56\" height=\"30\" rx=\"6\" fill=\"#ecfdf5\" stroke=\"#0f766e\" stroke-width=\"2\"/>\n      <text x=\"273\" y=\"90\" font-size=\"13\" fill=\"#0f766e\" text-anchor=\"middle\" font-family=\"sans-serif\">运算·</text>\n    </svg>",
+      "en": "<svg viewBox=\"0 0 320 160\" xmlns=\"http://www.w3.org/2000/svg\">\n      <circle cx=\"160\" cy=\"85\" r=\"62\" fill=\"#eef2ff\" stroke=\"#4f46e5\" stroke-width=\"2\"/>\n      <text x=\"160\" y=\"40\" font-size=\"14\" fill=\"#4f46e5\" text-anchor=\"middle\" font-family=\"sans-serif\">Set S</text>\n      <circle cx=\"135\" cy=\"85\" r=\"9\" fill=\"#4f46e5\"/>\n      <circle cx=\"175\" cy=\"70\" r=\"9\" fill=\"#0f766e\"/>\n      <circle cx=\"180\" cy=\"105\" r=\"9\" fill=\"#5dcaa5\"/>\n      <circle cx=\"145\" cy=\"110\" r=\"9\" fill=\"#94a3b8\"/>\n      <text x=\"135\" y=\"89\" font-size=\"11\" fill=\"#fff\" text-anchor=\"middle\" font-family=\"sans-serif\">a</text>\n      <text x=\"175\" y=\"74\" font-size=\"11\" fill=\"#fff\" text-anchor=\"middle\" font-family=\"sans-serif\">b</text>\n      <text x=\"180\" y=\"109\" font-size=\"11\" fill=\"#fff\" text-anchor=\"middle\" font-family=\"sans-serif\">c</text>\n      <text x=\"145\" y=\"114\" font-size=\"11\" fill=\"#fff\" text-anchor=\"middle\" font-family=\"sans-serif\">d</text>\n      <rect x=\"245\" y=\"70\" width=\"56\" height=\"30\" rx=\"6\" fill=\"#ecfdf5\" stroke=\"#0f766e\" stroke-width=\"2\"/>\n      <text x=\"273\" y=\"90\" font-size=\"13\" fill=\"#0f766e\" text-anchor=\"middle\" font-family=\"sans-serif\">op ·</text>\n    </svg>"
+    }
+  },
+  "MRMATH_GAMEBEATS": [
+    {
+      "step": "core",
+      "zh": "内核",
+      "en": "Kernel",
+      "beat_zh": "神秘现象开场",
+      "beat_en": "Mystery opening",
+      "mechanic_zh": "进关先看到一个未解之谜实景（如曲线上跳动的橙点），引发信息缺口",
+      "mechanic_en": "Enter a level with an unsolved mystery scene that sparks an information gap"
+    },
+    {
+      "step": "pro",
+      "zh": "专业描述",
+      "en": "Formal",
+      "beat_zh": "解锁数学图鉴/法典",
+      "beat_en": "Unlock codex card",
+      "mechanic_zh": "通关后收藏一张严谨定义卡，可回顾",
+      "mechanic_en": "Collect a rigorous definition card after clearing"
+    },
+    {
+      "step": "analogy",
+      "zh": "生活类比",
+      "en": "Analogy",
+      "beat_zh": "走进生活 vignette",
+      "beat_en": "Life vignette",
+      "mechanic_zh": "操控一个生活场景（咖啡机/导航箭头），先感性后理性",
+      "mechanic_en": "Manipulate a life scene, feel before formal"
+    },
+    {
+      "step": "derivation",
+      "zh": "推导",
+      "en": "Derivation",
+      "beat_zh": "引导式解谜",
+      "beat_en": "Guided puzzle",
+      "mechanic_zh": "用户动手补全推导步骤（非观看），做对才进下一步",
+      "mechanic_en": "User completes derivation steps hands-on"
+    },
+    {
+      "step": "examples",
+      "zh": "例题",
+      "en": "Examples",
+      "beat_zh": "练习关卡",
+      "beat_en": "Practice stage",
+      "mechanic_zh": "梯度题，错了给线索零惩罚重试",
+      "mechanic_en": "Tiered drills, zero-penalty retry with hints"
+    },
+    {
+      "step": "boundary",
+      "zh": "边界/反例",
+      "en": "Boundary",
+      "beat_zh": "陷阱关卡",
+      "beat_en": "Trap stage",
+      "mechanic_zh": "识别看起来对其实错（如绝对值在 0 不可导），练批判性",
+      "mechanic_en": "Spot looks-right-but-wrong cases"
+    },
+    {
+      "step": "feynman",
+      "zh": "费曼自测",
+      "en": "Feynman",
+      "beat_zh": "BOSS 战",
+      "beat_en": "BOSS battle",
+      "mechanic_zh": "用自己的话讲清内核，AI 判读；讲清=通关，蒙对不算",
+      "mechanic_en": "Explain the kernel in your own words; AI judges; clear equals win"
+    },
+    {
+      "step": "realWorld",
+      "zh": "实际应用",
+      "en": "Applications",
+      "beat_zh": "真实任务",
+      "beat_en": "Real mission",
+      "mechanic_zh": "用概念解一个行业题（接行业透镜），知学了有用",
+      "mechanic_en": "Solve a real industry task, lens-aware"
+    },
+    {
+      "step": "review",
+      "zh": "间隔复习",
+      "en": "Review",
+      "beat_zh": "重访星座 / 漫游偶遇",
+      "beat_en": "Revisit / roam",
+      "mechanic_zh": "到点弹出重访；休息时飞进星系偶然撞见旧概念",
+      "mechanic_en": "Spaced revisit prompts; chance encounters while roaming"
+    }
+  ],
+  "MRMATH_INDUSTRY_LENS": {
+    "编程": "programming",
+    "计算机图形": "programming",
+    "金融": "finance",
+    "保险精算": "finance",
+    "工程": "engineering",
+    "物理/工程": "physics",
+    "物理": "physics",
+    "流行病学": "bio",
+    "生物": "bio",
+    "生命数学": "bio",
+    "数据科学": "datascience",
+    "A/B 测试": "datascience",
+    "Google PageRank": "datascience",
+    "设计": "design"
+  },
+  "MRMATH_SEED_COURSE": {
+    "function": "calculus",
+    "limit": "calculus",
+    "derivative": "calculus",
+    "integral": "calculus",
+    "trig": "analytic_geom",
+    "probability": "prob",
+    "statistics": "prob",
+    "vector": "analytic_geom",
+    "matrix": "linalg",
+    "lineq": "linalg",
+    "complex": "linalg",
+    "mod": "elem_nt",
+    "modarithm": "elem_nt",
+    "set": "set_graph",
+    "sets": "set_graph",
+    "logic": "mathlogic",
+    "proplogic": "mathlogic",
+    "eigen": "linalg",
+    "measure": "realana"
+  }
+}

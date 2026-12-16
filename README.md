@@ -9,59 +9,76 @@
 
 ```
 Mr. Math/
-├── 游戏设计文档_GDD.md        # 完整设计文档（15 章：双语/受众初中→博士/七大科目域/游戏层 vs 内容层/情感基调待研究等）
+├── 游戏设计文档_GDD.md        # 完整设计文档（15 章）
 ├── 讨论记录与决策日志.md      # 一路讨论与决策固化（含未决问题清单）
-├── 情绪轴问卷.md              # 研究工具：6 条双极情绪轴，定情感基调用（待实测）
-├── 用户访谈提纲.md            # 研究工具：爱好者/回避者两组半结构访谈（待实测）
-├── 竞品情绪审计.md            # 竞品研究：四款产品的情绪配方矩阵 + 5 条待验证设计原则（已完成，待实测检验）
-├── index.html                 # 双语内容阅读器（双击即开，手机可用；语言/学段/科目/课程/行业透镜五重筛选；九步标签/SVG 配图/互动探索）
-├── add-concept.html           # 免代码加概念工具：填表单 → 下载 user-concepts.js → 放进 content/ 自动显示
-├── content/
-│   ├── concepts.js            # ★核心数据层（16 种子概念 + 7 科目域 MRMATH_SUBJECTS + 24 门课程 MRMATH_COURSES + 7 行业透镜 + 17 张双语配图（34 个 SVG 变体） + 6 类互动组件）
-│   ├── courses-*.js           # 14 个课程扩展数据文件（共 168 概念）：linalg / prob / calculus / complexana / diffgeom / funcan / info / optim / realana / numerical / rest / number / discrete / logic
-│   └── user-concepts.js       # 用户自建概念（工具生成，当前为空占位）
-├── scripts/validate.js        # 数据完整性校验（npm run validate）
+├── 情绪轴问卷.md              # 研究工具：6 条双极情绪轴（待实测）
+├── 用户访谈提纲.md            # 研究工具：两组半结构访谈（待实测）
+├── 竞品情绪审计.md            # 竞品情绪配方矩阵 + 5 条待验证原则（已完成）
+├── index.html                 # ★双语内容阅读器（双击即开，手机可用）
+├── add-concept.html           # 免代码加概念工具：表单 → 同时下载 JS + JSON 两份
+├── data/                      # ★真相源（唯一需要手工编辑的内容目录）
+│   ├── concepts.json          # 212 个概念（双语九步、例题、应用、配图引用）
+│   ├── meta.json              # 7 科目域 / 24 课程 / 7 行业透镜 / 17 张双语配图 / 9 游戏节拍等
+│   ├── seed-ids.json          # 16 个种子概念 ID（决定哪些进 concepts.js）
+│   └── user-concepts.json     # 用户自建概念（工具生成）
+├── content/                   # 生成物（由 npm run build 产出，勿手改）
+│   ├── concepts.js            # 元数据 + 16 种子概念
+│   ├── courses-*.js           # 24 个课程文件（共 196 概念，一课一文件）
+│   └── user-concepts.js       # 用户自建概念（工具生成）
+├── scripts/
+│   ├── build.js               # JSON → JS 构建，并同步 index.html 脚本区
+│   ├── validate.js            # 真相源 / 生成物 / 引用 / 页面脚本一致性校验
+│   ├── export-json.js         # 应急回滚：从 JS 反向导出 JSON
+│   └── seed-missing-courses.js# 一次性种子脚本（带去重，可重跑）
+├── .github/workflows/validate.yml # CI：push / PR 自动跑校验
 ├── package.json               # 仅脚本配置，零运行时依赖
 ├── LICENSE                    # 代码许可：MIT
 ├── LICENSE-CONTENT.md         # 内容许可：CC BY-NC-SA 4.0（非商用）
 ├── README.en.md               # 英文版说明
 ├── .gitignore                 # 排除 OneDrive 临时文件、内部记忆与工具缓存
-└── slice_derivative.html      # 旧 3D 探针（降级为"未来 3D 场景原型参考"，非当前产品形态）
+└── slice_derivative.html      # 旧 3D 探针（未来场景原型参考，非当前产品）
 ```
 
 ## 怎么用（现在）
 
-1. 双击 `index.html`（或拖进浏览器），即可在电脑/手机上阅读双语数学内容。
-2. 右上角切换 **中文 / English**；**学段条**筛选 初中/高中/本科/研究生/博士；**科目条**按七大科目域筛选；**课程条**按 24 门课程筛选；**行业透镜条**按 7 个行业筛选。
-3. 左侧选概念 → 右侧九步讲解（内核/专业/类比/推导/例题/边界/费曼/实际应用/间隔复习）+ 互动探索（可拖动/点击）；每张配图随语言切换，标签按域/课程配色。
+1. 双击 `index.html`（或拖进浏览器），无需服务器、无需构建。
+2. 右上角切换 **中文 / English**；可按学段、科目域、课程、行业透镜四维筛选。
+3. 左侧选概念 → 右侧九步讲解（内核/专业/类比/推导/例题/边界/费曼/实际应用/间隔复习）+ 互动探索。
 
-## 怎么改内容（非技术也能做）
+## 怎么改内容
 
-- **推荐**：双击 `add-concept.html` 填表单（九步内容 + 例题 + 应用 + 互动组件），点「下载 user-concepts.js」，把下载的文件放进 `content/`，刷新阅读器即可看到新概念——全程不用改代码。
-- 手动方式：打开 `content/concepts.js`（或对应 `courses-*.js`），往概念数组里**加一个概念对象**即可，阅读器自动渲染。
-- 改文案 = 改对应 `_zh` / `_en` 字段；加配图 = 在 `MRMATH_DIAGRAMS` 加键并在概念里引用。
-- 不动 `index.html` 引擎代码。
+**你要遵守的一条长期规则：只改 `data/`，永远不要直接改 `content/`。**
 
-## 技术栈与校验
+- **非技术方式**：双击 `add-concept.html` 填表 → 下载两份文件 → `user-concepts.js` 放进 `content/`，`user-concepts.json` 放进 `data/`，刷新阅读器即可。
+- **AI / 手动方式**：改 `data/concepts.json`（或 `meta.json`）→ 在项目根目录运行 `npm run build` → 再跑 `npm run validate`。构建会自动重生成 `content/*.js` 并同步 `index.html` 的脚本列表。
+- 加配图 = 在 `data/meta.json` 的 `MRMATH_DIAGRAMS` 加键，再在概念里引用；改文案 = 改对应 `_zh` / `_en` 字段。
+- 不要改 `index.html` 的引擎代码，也不要改 `content/` 下任何标着"生成文件"的文件。
 
-- **当前运行时**：原生 HTML + JavaScript，数据层挂 `window.MRMATH_*`；旧 3D 探针用 Three.js。零依赖、双击即开、无需构建。
-- **长期路线**：Godot 4 + GDScript 做游戏层；计划把概念数据抽成纯 JSON，网页端与 Godot 端共用同一份数据源（见 GDD 技术路线）。
-- **数据校验**：在项目根目录运行 `npm run validate`，会检查概念总数、ID 重复、必填字段、科目域/课程/透镜/配图引用，以及两个 HTML 页面的脚本引用；无依赖，任何时候都能跑。
+## 技术栈与长期约定
+
+- **运行时**：原生 HTML + JavaScript，零依赖、双击即开。数据层挂 `window.MRMATH_*`，旧 3D 探针用 Three.js。
+- **真相源**：`data/*.json` 是唯一权威。浏览器读的是构建产物，Godot 将来直接读同一批 JSON——**内容只写一次，两端都不重写**。
+- **常用命令**：`npm run build`（JSON→JS）、`npm run validate`（一致性校验）、`npm run export:json`（应急回滚）。
+- **CI**：推送到 GitHub 后，`.github/workflows/validate.yml` 会在每次 push / PR 自动跑校验。
+- **长期路线**：Godot 4 + GDScript 做游戏层；JSON 桥梁已落地，迁移时不需要重写 212 个概念。
+
+## 关于 GitHub
+
+仓库尚未创建。你有账号的话，给我**用户名 + Personal Access Token（勾选 repo 权限）**，或在本机安装 GitHub CLI 并登录，我会创建**私有仓库**、配置 remote 并推送；推送后 CI 自动生效。
 
 ## 许可
 
 - **代码**：MIT（见 `LICENSE`）。
 - **内容**：概念数据、设计文档与研究材料采用 CC BY-NC-SA 4.0，仅限非商业使用；商业用途需另行取得书面授权（见 `LICENSE-CONTENT.md`）。
-- **第三方素材**：OpenStax、GeoGebra、Penrose 等资源遵循各自原始许可，其中 CC BY-NC 类不得用于 B2B 场景。
+- **第三方素材**：OpenStax、GeoGebra、Penrose 等遵循各自原始许可，CC BY-NC 类不得用于 B2B 场景。
 
 ## 当前进度与下一步（2026-12-16 更新）
 
-- **已落地**：双语阅读器（语言/学段/科目/课程/行业透镜五重筛选）、**184 个概念**（ID 无重复；16 种子 + 168 课程扩展）、7 科目域 / 24 课程 / 7 行业透镜 / 17 张双语配图（34 个 SVG 变体） / 6 类互动组件、免代码加概念工具、Git 版本管理（本地仓库，尚未推送远程）。
-- **本轮补齐**：数论 6→16、离散 7→17、逻辑与基础 2→12（新增 `courses-number.js` / `courses-discrete.js` / `courses-logic.js` 共 30 个概念），三域不再是最薄块。
-- **已定方向**：双语、内容优先、受众初中→博士、七大科目域、游戏层与内容层解耦（九步→游戏节拍）、星系解锁、行业透镜、变现红线、技术路线（Godot + Web 切片）；文件落盘位置已拍板留在本地 OneDrive 目录。
-- **研究中**：情感基调——问卷与访谈提纲已起草，**竞品情绪审计已完成**；尚未找真实用户实测，GDD §15 未定稿。
-- **待拍板**：情感基调用户实测的样本组织、游戏层/Godot 启动时点。详见 `讨论记录与决策日志.md` 未决清单。
-- **未启动**：休息/钓鱼小游戏、3D 场景与 Godot 迁移。
+- **已落地**：双语阅读器（四维筛选）、**212 个概念**（ID 无重复；16 种子 + 196 课程扩展）、7 科目域 / 24 课程全覆盖 / 7 行业透镜 / 17 张双语配图（34 个 SVG 变体）/ 6 类互动组件、免代码加概念工具、JSON 真相源与构建链、Git 版本管理（本地仓库，尚未推送）。
+- **本轮补齐**：数论 6→16、离散 7→17、逻辑 2→12（+30）；四门空白课程高等代数 / 常微分 / 偏微分 / 金融数学各补 7 个（+28）。24 门课程不再有空白。
+- **已定方向**：双语、内容优先、受众初中→博士、游戏层与内容层解耦、行业透镜、变现红线、Godot + Web 切片；落盘位置留在当前 OneDrive 目录。
+- **研究中**：情感基调——竞品审计已完成，尚未找真实用户实测，GDD §15 未定稿。
+- **未启动**：休息/钓鱼小游戏、3D 场景与 Godot 迁移、GitHub 远程仓库。
 
 ---
-*作者/负责人：Kelly。文件位于 OneDrive 同步目录（2026-12-16 拍板保留），Git 本地仓库已初始化用于版本回退。*
+*作者/负责人：Kelly。文件位于 OneDrive 同步目录（2026-12-16 拍板保留）。*

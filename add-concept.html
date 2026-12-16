@@ -36,7 +36,7 @@
 </head>
 <body>
 <h1>Mr. Math · 加概念小工具</h1>
-<div class="sub">免代码添加概念：填完表单 → 下载 <code>user-concepts.js</code> → 放进 <code>content/</code> 文件夹 → 阅读器自动显示。无需改任何代码。</div>
+<div class="sub">免代码添加概念：填完表单 → 下载两个文件 → <code>user-concepts.js</code> 放进 <code>content/</code>（阅读器读取），<code>user-concepts.json</code> 放进 <code>data/</code>（Godot 与长期数据源读取）。无需改任何代码。</div>
 
 <div class="card">
   <h2>① 基本信息</h2>
@@ -102,7 +102,7 @@
   <div class="btnrow">
     <button type="button" onclick="preview()">预览 / 校验当前</button>
     <button class="ghost" type="button" onclick="addToList()">加入列表（可加多个）</button>
-    <button class="ghost" type="button" onclick="downloadAll()">下载 user-concepts.js</button>
+    <button class="ghost" type="button" onclick="downloadAll()">下载 JS + JSON 两份文件</button>
   </div>
   <div id="msg" style="margin-top:10px;"></div>
   <label style="margin-top:12px;">生成的概念对象（也可手动复制）</label>
@@ -231,13 +231,20 @@
   }
   function renderList(){ const b=document.getElementById("list"); b.innerHTML='<b>已加入 '+COLLECTED.length+' 个：</b> '+COLLECTED.map((o,i)=>'<span class="pill">#'+(i+1)+' '+idOf(o)+'</span>').join(""); }
   function idOf(o){ const m=o.match(/id:\s*"([^"]+)"/); return m?m[1]:"?"; }
+  function saveFile(name, text, type){
+    const blob=new Blob([text],{type:type}); const url=URL.createObjectURL(blob);
+    const a=document.createElement("a"); a.href=url; a.download=name; a.click(); URL.revokeObjectURL(url);
+  }
   function downloadAll(){
     let arr=COLLECTED.slice();
     if(!arr.length){ const r=buildObj(); if(r.errs.length){ document.getElementById("msg").innerHTML='<div class="warn">⚠ 当前有缺失，无法导出。</div>'; return; } arr=[r.obj]; }
-    const file="window.MRMATH_USER_CONCEPTS = [\n"+arr.join(",\n")+"\n];\n";
-    const blob=new Blob([file],{type:"text/javascript"}); const url=URL.createObjectURL(blob);
-    const a=document.createElement("a"); a.href=url; a.download="user-concepts.js"; a.click(); URL.revokeObjectURL(url);
-    document.getElementById("msg").innerHTML='<div class="ok">✅ 已下载 user-concepts.js（'+arr.length+' 个概念）。把它放进 content/ 文件夹，刷新阅读器即可看到。</div>';
+    const js="window.MRMATH_USER_CONCEPTS = [\n"+arr.join(",\n")+"\n];\n";
+    let objects=[];
+    try { objects=(new Function("return [\n"+arr.join(",\n")+"\n];"))(); }
+    catch(e){ objects=[]; }
+    saveFile("user-concepts.js", js, "text/javascript");
+    saveFile("user-concepts.json", JSON.stringify(objects,null,2)+"\n", "application/json");
+    document.getElementById("msg").innerHTML='<div class="ok">✅ 已下载两份文件（'+arr.length+' 个概念）：<code>user-concepts.js</code> 放进 <code>content/</code>，<code>user-concepts.json</code> 放进 <code>data/</code>。刷新阅读器即可看到。</div>';
   }
 </script>
 </body>

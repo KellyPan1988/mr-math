@@ -1,41 +1,40 @@
 #!/usr/bin/env node
 'use strict';
 
+// 校验 JSON 真相源本身，以及它生成的 JS 层是否与源一致。
+// 这是长期数据完整性的守门脚本：npm run validate
+
 const fs = require('fs');
 const path = require('path');
 
 const ROOT = path.resolve(__dirname, '..');
-const CONTENT_DIR = path.join(ROOT, 'content');
+const DATA = path.join(ROOT, 'data');
+const CONTENT = path.join(ROOT, 'content');
 const errors = [];
 const warnings = [];
 
 function fail(msg) { errors.push(msg); }
 function warn(msg) { warnings.push(msg); }
-
-// 1. 加载全部数据层文件（沿用浏览器中的 window 全局约定）
-global.window = {};
-const dataFiles = fs.readdirSync(CONTENT_DIR).filter(f => f.endsWith('.js')).sort();
-for (const file of dataFiles) {
-  const code = fs.readFileSync(path.join(CONTENT_DIR, file), 'utf8');
+function readJson(name) {
   try {
-    eval(code);
+    return JSON.parse(fs.readFileSync(path.join(DATA, name), 'utf8'));
   } catch (e) {
-    fail('数据文件加载失败 ' + file + ': ' + e.message);
+    fail('读取/解析 data/' + name + ' 失败: ' + e.message);
+    return null;
   }
 }
-if (errors.length) {
-  console.error(errors.join('\n'));
-  process.exit(1);
-}
 
-const W = global.window;
-const concepts = W.MRMATH_CONCEPTS || [];
-const subjects = new Set((W.MRMATH_SUBJECTS || []).map(x => x.id));
-const courses = new Set((W.MRMATH_COURSES || []).map(x => x.id));
-const lenses = new Set((W.MRMATH_LENSES || []).map(x => x.id));
-const diagrams = W.MRMATH_DIAGRAMS || {};
+const META_KEYS = ['MRMATH_LEVELS', 'MRMATH_SUBJECTS', 'MRMATH_COURSES', 'MRMATH_LENSES',
+  'MRMATH_DIAGRAMS', 'MRMATH_GAMEBEATS', 'MRMATH_INDUSTRY_LENS', 'MRMATH_SEED_COURSE'];
 
-// 2. 概念基本完整性
+// 1. 校验 JSON 源
+const meta = readJson('meta.json') || {};
+const concepts = readJson('concepts.json') || [];
+const seedIds = readJson('seed-ids.json') || [];
+const jsonUser = readJson('user-concepts.json') || [];
+
+for (const key of META_KEYS) if (!(key in meta)) fail('meta.json 缺少: ' + key);
+
 const ids = concepts.map(c => c.id);
 const duplicates = [...new Set(ids.filter((id, i) => ids.indexOf(id) !== i))];
 if (duplicates.length) fail('重复概念 ID: ' + duplicates.join(', '));
@@ -46,8 +45,12 @@ for (const c of concepts) {
   const missing = REQUIRED.filter(k => !c[k]);
   if (missing.length) fail('概念 ' + (c.id || '(无 id)') + ' 缺少字段: ' + missing.join(', '));
 }
+for (const sid of seedIds) if (!ids.includes(sid)) fail('seed-ids.json 指向不存在的概念: ' + sid);
 
-// 3. 引用完整性
+const subjects = new Set((meta.MRMATH_SUBJECTS || []).map(x => x.id));
+const courses = new Set((meta.MRMATH_COURSES || []).map(x => x.id));
+const lenses = new Set((meta.MRMATH_LENSES || []).map(x => x.id));
+const diagrams = meta.MRMATH_DIAGRAMS || {};
 for (const c of concepts) {
   if (c.subjectId && !subjects.has(c.subjectId)) fail('未知科目域: ' + c.id + ' -> ' + c.subjectId);
   if (c.courseId && !courses.has(c.courseId)) fail('未知课程: ' + c.id + ' -> ' + c.courseId);
@@ -57,23 +60,61 @@ for (const c of concepts) {
   }
 }
 
-// 4. 页面引用的脚本文件是否存在
-for (const page of ['index.html', 'add-concept.html']) {
-  const html = fs.readFileSync(path.join(ROOT, page), 'utf8');
-  const refs = [...html.matchAll(/src="(content\/[^"]+\.js)"/g)].map(m => m[1]);
+// 2. 加载生成物并与真相源逐项比对
+global.window = {};
+for (const file of fs.readdirSync(CONTENT).filter(f => f.endsWith('.js')).sort()) {
+  const code = fs.readFileSync(path.join(CONTENT, file), 'utf8');
+  try {
+    eval(code);
+  } catch (e) {
+    fail('生成文件加载失败 ' + file + ': ' + e.message);
+  }
+}
+const W = global.window;
+const built = W.MRMATH_CONCEPTS || [];
+if (built.length !== concepts.length) {
+  fail('生成物概念数 ' + built.length + ' 与真相源 ' + concepts.length + ' 不一致');
+}
+const sourceMap = new Map(concepts.map(c => [c.id, JSON.stringify(c)]));
+for (const c of built) {
+  const expected = sourceMap.get(c.id);
+  if (expected === undefined) fail('生成物含未知概念: ' + c.id);
+  else if (JSON.stringify(c) !== expected) fail('生成物与真相源内容不一致: ' + c.id);
+}
+for (const key of META_KEYS) {
+  if (JSON.stringify(W[key]) !== JSON.stringify(meta[key])) fail('元数据生成不一致: ' + key);
+}
+if (JSON.stringify(W.MRMATH_USER_CONCEPTS || []) !== JSON.stringify(jsonUser)) {
+  fail('用户概念的 JS 与 JSON 两份不一致');
+}
+
+// 3. index.html 生成脚本区
+const html = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
+const block = html.match(/<!-- BEGIN GENERATED SCRIPTS -->([\s\S]*?)<!-- END GENERATED SCRIPTS -->/);
+if (!block) {
+  fail('index.html 缺少生成脚本标记区');
+} else {
+  const refs = [...block[1].matchAll(/src="(content\/[^"]+\.js)"/g)].map(m => m[1]);
+  const withConcepts = new Set(concepts.map(c => c.courseId));
+  const expected = ['content/concepts.js', 'content/user-concepts.js']
+    .concat((meta.MRMATH_COURSES || []).slice()
+      .sort((a, b) => (a.order || 0) - (b.order || 0))
+      .filter(c => withConcepts.has(c.id))
+      .map(c => 'content/courses-' + c.id + '.js'));
+  for (const ref of expected) if (!refs.includes(ref)) fail('index.html 脚本区缺少: ' + ref);
   for (const ref of refs) {
-    if (!fs.existsSync(path.join(ROOT, ref))) fail(page + ' 引用了不存在的脚本: ' + ref);
+    if (!fs.existsSync(path.join(ROOT, ref))) fail('index.html 引用了不存在的脚本: ' + ref);
   }
 }
 
-// 5. 覆盖率提示（非阻断）
+// 4. 覆盖率提示（非阻断）
 const emptyCourses = [...courses].filter(id => !concepts.some(c => c.courseId === id));
 if (emptyCourses.length) warn('无概念的课程: ' + emptyCourses.join(', '));
 
 const bySubject = {};
 for (const c of concepts) bySubject[c.subjectId] = (bySubject[c.subjectId] || 0) + 1;
 
-console.log('概念总数      : ' + concepts.length);
+console.log('真相源概念    : ' + concepts.length + '（生成物 ' + built.length + '）');
 console.log('唯一 ID       : ' + new Set(ids).size);
 console.log('科目域 / 课程 : ' + subjects.size + ' / ' + courses.size);
 const diagramVariants = Object.values(diagrams).reduce((n, v) =>
@@ -91,4 +132,4 @@ if (errors.length) {
   errors.forEach(e => console.error('  - ' + e));
   process.exit(1);
 }
-console.log('\n校验通过：无重复 ID，引用完整，页面脚本齐全。');
+console.log('\n校验通过：真相源与生成物一致，引用完整，页面脚本齐全。');
