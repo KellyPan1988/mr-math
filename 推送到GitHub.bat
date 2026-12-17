@@ -1,40 +1,26 @@
 @echo off
-setlocal EnableDelayedExpansion
 chcp 65001 >nul 2>&1
+setlocal EnableDelayedExpansion
 
 rem ============================================================
 rem  Mr.Math - one-click push to GitHub private repository
-rem  Double-click to run. First run will pop a browser for login;
-rem  afterwards credentials are stored in Windows Credential Manager.
+rem  Double-click to run. First run opens a browser for login.
 rem ============================================================
 
-set "PROJ=C:\Users\Kelly.Pan1\OneDrive - insidemedia.net\个人\Mr.Math"
+rem Use the folder where this .bat lives (avoids encoding issues)
+cd /d "%~dp0"
+
 set "GITEXE=C:\Users\Kelly.Pan1\AppData\Local\Programs\WorkBuddy\versions\5.13.1\resources\vendor\PortableGit\mingw64\bin\git.exe"
 set "REPO_URL=https://github.com/KellyPan1988/mr-math.git"
 set "BRANCH=master"
 
 echo.
 echo ============================================================
-echo   Mr.Math  -^>  GitHub
+echo   Mr.Math  --^>  GitHub
 echo ============================================================
 echo.
 
-cd /d "%PROJ%"
-if errorlevel 1 (
-  echo [ERROR] Cannot enter project folder:
-  echo   %PROJ%
-  goto :fail
-)
-
-if not exist "%GITEXE%" (
-  where git >nul 2>&1
-  if errorlevel 1 (
-    echo [ERROR] Git not found. Please install Git for Windows.
-    goto :fail
-  ) else (
-    set "GITEXE=git"
-  )
-)
+if not exist "%GITEXE%" set "GITEXE=git"
 
 rem --- make sure remote is set ---
 "%GITEXE%" remote get-url origin >nul 2>&1
@@ -48,7 +34,7 @@ echo [1/3] Checking GitHub connection...
 set "NETOK="
 for /L %%i in (1,1,3) do (
   if not defined NETOK (
-    curl -sS -m 15 -o nul "https://github.com" >nul 2>&1
+    curl -sS -m 15 -o NUL "https://github.com" >nul 2>&1
     if not errorlevel 1 set "NETOK=1"
   )
 )
@@ -65,9 +51,7 @@ echo [2/3] Committing local changes...
 if not errorlevel 1 (
   echo [INFO] No changes to commit.
 ) else (
-  for /f "tokens=1,2 delims=/ " %%a in ('date /t') do set "TODAY=%%a-%%b"
-  for /f "tokens=1,2 delims=: " %%a in ('time /t') do set "NOW=%%a%%b"
-  "%GITEXE%" commit -m "auto-sync %TODAY% %NOW%"
+  "%GITEXE%" commit -m "auto-sync %DATE% %TIME%"
   if errorlevel 1 (
     echo [ERROR] Commit failed.
     goto :fail
