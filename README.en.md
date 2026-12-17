@@ -60,9 +60,19 @@ Mr. Math/
 - **CI**: after pushing to GitHub, `.github/workflows/validate.yml` runs validation on every push and PR.
 - **Roadmap**: Godot 4 + GDScript for the game layer. The JSON bridge is already in place, so migrating 212 concepts needs no data rewrite.
 
-## About GitHub
+## About GitHub (one-click push)
 
-The remote repository does not exist yet. Provide a **GitHub username + Personal Access Token (repo scope)**, or install and log in with GitHub CLI locally, and I will create a **private repository**, configure the remote and push. CI activates automatically after the push.
+The remote is configured to `https://github.com/KellyPan1988/mr-math.git` (private repo). Push with **`推送到GitHub.bat`** — no GitHub CLI or commands needed.
+
+**First-time setup (once only):**
+
+1. Open https://github.com/new and create a **Private** repository named `mr-math`. Do NOT initialize it with README / .gitignore / license (keep it empty).
+2. Double-click `推送到GitHub.bat` in the project root.
+3. On first run a browser window opens for GitHub login (handled by Git Credential Manager; credentials are stored in Windows Credential Manager — no plaintext token in the script). No login needed afterwards.
+
+**Daily use:** double-click `推送到GitHub.bat` — it commits local changes and pushes with a network check and 3 retries. It safely skips committing when there are no changes.
+
+> Work-computer note: pushing is an external action — confirm your company allows personal code hosting first. The script stores no credentials; the login lives in Windows Credential Manager and can be removed at any time.
 
 ## Status (2026-12-16)
 

@@ -36,6 +36,7 @@ Mr. Math/
 ├── LICENSE-CONTENT.md         # 内容许可：CC BY-NC-SA 4.0（非商用）
 ├── README.en.md               # 英文版说明
 ├── .gitignore                 # 排除 OneDrive 临时文件、内部记忆与工具缓存
+├── 推送到GitHub.bat           # 一键提交并推送到私有仓库（双击运行，含网络重试）
 └── slice_derivative.html      # 旧 3D 探针（未来场景原型参考，非当前产品）
 ```
 
@@ -62,9 +63,19 @@ Mr. Math/
 - **CI**：推送到 GitHub 后，`.github/workflows/validate.yml` 会在每次 push / PR 自动跑校验。
 - **长期路线**：Godot 4 + GDScript 做游戏层；JSON 桥梁已落地，迁移时不需要重写 212 个概念。
 
-## 关于 GitHub
+## 关于 GitHub（一键推送）
 
-仓库尚未创建。你有账号的话，给我**用户名 + Personal Access Token（勾选 repo 权限）**，或在本机安装 GitHub CLI 并登录，我会创建**私有仓库**、配置 remote 并推送；推送后 CI 自动生效。
+remote 已配置好，指向 `https://github.com/KellyPan1988/mr-math.git`（私有仓库）。推送用 **`推送到GitHub.bat`**，无需 GitHub CLI、无需记命令。
+
+**首次设置（只做一次）：**
+
+1. 打开 https://github.com/new ，创建一个 **Private** 仓库，名字填 `mr-math`，**不要**勾选 README / .gitignore / license（保持空仓库）。
+2. 双击项目根目录的 `推送到GitHub.bat`。
+3. 首次会弹出浏览器让你登录 GitHub 并授权（走 Git Credential Manager，凭证存进 Windows 凭据管理器，bat 里没有明文 token）。之后不再需要登录。
+
+**日常使用：** 双击 `推送到GitHub.bat` 即可——它会自动提交本地改动并推送，带网络自检与 3 次重试。无改动时会安全跳过提交。
+
+> 公司电脑提示：推送属于对外动作，请先确认公司是否允许个人代码托管。脚本本身不存任何凭证，登录态只在 Windows 凭据管理器里，随时可在「凭据管理器 → Windows 凭据」删除。
 
 ## 许可
 
