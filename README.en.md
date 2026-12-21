@@ -62,25 +62,21 @@ Mr. Math/
 
 ## About GitHub (one-click push)
 
-The remote is configured to `https://github.com/KellyPan1988/mr-math.git` (private repo). Push with **`推送到GitHub.bat`** — no GitHub CLI or commands needed.
+**✅ Push succeeded (2026-12-21)**: the private repo `https://github.com/KellyPan1988/mr-math.git` is live with all 5 commits and 212 concepts; local and remote master are in sync. CI (`.github/workflows/validate.yml`) is active.
 
-**First-time setup (once only):**
+The remote points to this repo. Push with **`推送到GitHub.bat`** — no GitHub CLI or commands needed.
 
-1. Open https://github.com/new and create a **Private** repository named `mr-math`. Do NOT initialize it with README / .gitignore / license (keep it empty).
-2. Double-click `推送到GitHub.bat` in the project root.
-3. On first run a browser window opens for GitHub login (handled by Git Credential Manager; credentials are stored in Windows Credential Manager — no plaintext token in the script). No login needed afterwards.
-
-**Daily use:** double-click `推送到GitHub.bat` — it commits local changes and pushes with a network check and 3 retries. It safely skips committing when there are no changes.
+**Daily use:** double-click `推送到GitHub.bat` — it commits local changes and pushes with a network check and 3 retries. It safely skips committing when there are no changes. The first-run login is stored in Windows Credential Manager; no plaintext token is in the script.
 
 > Work-computer note: pushing is an external action — confirm your company allows personal code hosting first. The script stores no credentials; the login lives in Windows Credential Manager and can be removed at any time.
 
-## Status (2026-12-16)
+## Status (2026-12-21)
 
-- Shipped: bilingual reader with 4 filters, **212 concepts** (zero duplicate IDs), 7 subject domains, all 24 courses populated, 7 industry lenses, 17 bilingual diagrams (34 SVG variants), 6 interactive widget types, no-code authoring tool, JSON source of truth and build chain, local Git repo.
+- Shipped: bilingual reader with 4 filters, **212 concepts** (zero duplicate IDs), 7 subject domains, all 24 courses populated, 7 industry lenses, 17 bilingual diagrams (34 SVG variants), 6 interactive widget types, no-code authoring tool, JSON source of truth and build chain, Git + private GitHub repo (pushed & in sync, CI active).
 - Completed this round: number theory 6→16, discrete 7→17, logic 2→12 (+30); four empty courses (advanced algebra, ODE, PDE, financial math) got 7 concepts each (+28). No empty courses remain.
 - Decided: bilingual, content-first, audience middle school → PhD, game/content layer separation, revenue guardrails, Godot + web slice route.
 - In research: emotional tone — audit done, no real-user testing yet; GDD §15 remains open.
-- Not started: fishing mini-game, 3D scenes, Godot migration, GitHub remote.
+- Not started: fishing mini-game, 3D scenes, Godot migration.
 
 ## License
 
