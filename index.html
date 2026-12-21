@@ -84,6 +84,7 @@
 <header>
   <div class="logo">Mr. Math <small>数学先生 · 系统讲解教练</small></div>
   <div class="spacer"></div>
+  <button class="lang-btn" id="restBtn" onclick="location.href='fishing.html'" title="休息时偶遇数学">🎣 休息</button>
   <button class="lang-btn" id="langBtn" onclick="toggleLang()">EN</button>
 </header>
 
@@ -542,8 +543,15 @@
     }
   };
 
-  // 初始化
-  activeId = C[0].id;
+  // 初始化：若从钓鱼游戏偶遇跳转而来，重置筛选并定位到偶遇的概念
+  let openId = null;
+  try{ openId = localStorage.getItem("mrmath_open"); localStorage.removeItem("mrmath_open"); }catch(e){}
+  if(openId && C.find(c=>c.id===openId)){
+    activeLevel="all"; activeSubject="all"; activeCourse="all"; activeLens="all";
+    activeId = openId;
+  } else {
+    activeId = C[0].id;
+  }
   renderLevels();
   renderSubjects();
   renderCourses();

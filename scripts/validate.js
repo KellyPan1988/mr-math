@@ -32,11 +32,26 @@ const meta = readJson('meta.json') || {};
 const concepts = readJson('concepts.json') || [];
 const seedIds = readJson('seed-ids.json') || [];
 const jsonUser = readJson('user-concepts.json') || [];
+const fishing = readJson('fishing.json');
 
 for (const key of META_KEYS) if (!(key in meta)) fail('meta.json 缺少: ' + key);
 
 const ids = concepts.map(c => c.id);
 const duplicates = [...new Set(ids.filter((id, i) => ids.indexOf(id) !== i))];
+
+// 钓鱼游戏真相源校验
+if (fishing) {
+  const fids = (fishing.fish || []).map(f => f.id);
+  const fdup = [...new Set(fids.filter((id, i) => fids.indexOf(id) !== i))];
+  if (fdup.length) fail('钓鱼偶遇点重复 ID: ' + fdup.join(', '));
+  for (const f of (fishing.fish || [])) {
+    if (!f.conceptId || !ids.includes(f.conceptId)) fail('钓鱼偶遇点 ' + f.id + ' 指向不存在的概念: ' + f.conceptId);
+    for (const k of ['name_zh', 'name_en', 'wonder_zh', 'wonder_en', 'color']) {
+      if (!f[k]) fail('钓鱼偶遇点 ' + f.id + ' 缺少字段: ' + k);
+    }
+    if (!(f.weight > 0)) fail('钓鱼偶遇点 ' + f.id + ' 权重无效: ' + f.weight);
+  }
+}
 if (duplicates.length) fail('重复概念 ID: ' + duplicates.join(', '));
 
 const REQUIRED = ['id', 'title_zh', 'title_en', 'subjectId', 'subject_zh', 'subject_en',
@@ -87,6 +102,9 @@ for (const key of META_KEYS) {
 if (JSON.stringify(W.MRMATH_USER_CONCEPTS || []) !== JSON.stringify(jsonUser)) {
   fail('用户概念的 JS 与 JSON 两份不一致');
 }
+if (fishing && JSON.stringify(W.MRMATH_FISHING) !== JSON.stringify(fishing)) {
+  fail('钓鱼真相源的 JS 与 JSON 两份不一致');
+}
 
 // 3. index.html 生成脚本区
 const html = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
@@ -121,6 +139,7 @@ const diagramVariants = Object.values(diagrams).reduce((n, v) =>
   n + (v && typeof v === 'object' ? Object.keys(v).length : 1), 0);
 console.log('行业透镜       : ' + lenses.size);
 console.log('配图键 / 变体  : ' + Object.keys(diagrams).length + ' / ' + diagramVariants);
+console.log('钓鱼偶遇点    : ' + (fishing ? fishing.fish.length : '缺失'));
 console.log('各域概念数    : ' + JSON.stringify(bySubject));
 
 if (warnings.length) {

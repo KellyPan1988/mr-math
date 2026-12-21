@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title> rests · 钓鱼偶遇 / Fishing Encounter </title>
+<style>
+  :root{
+    --ink:#e8eef5; --muted:#9fb0c4; --deep:#0a1626; --deep2:#102440;
+    --gold:#e0a526; --line:rgba(160,190,220,.22); --card:rgba(16,36,64,.92);
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%;overflow:hidden;background:var(--deep);color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+  #wrap{position:relative;width:100%;height:100%}
+  canvas{display:block;width:100%;height:100%}
+  .top{position:absolute;top:0;left:0;right:0;padding:14px 18px;display:flex;justify-content:space-between;
+    align-items:flex-start;pointer-events:none;z-index:5}
+  .brand{font-size:15px;font-weight:600;letter-spacing:.5px;text-shadow:0 2px 8px #000}
+  .brand small{display:block;font-size:11px;font-weight:400;color:var(--muted);margin-top:3px}
+  .hud{display:flex;gap:8px;align-items:center;pointer-events:auto}
+  .btn{border:1px solid var(--line);background:rgba(10,22,38,.6);color:var(--ink);
+    padding:7px 12px;border-radius:999px;font-size:12px;cursor:pointer;backdrop-filter:blur(6px)}
+  .btn:hover{background:rgba(30,60,96,.8)}
+  .btn:active{transform:translateY(1px)}
+  .ambient{position:absolute;left:0;right:0;bottom:96px;text-align:center;color:var(--muted);
+    font-size:13px;letter-spacing:.5px;pointer-events:none;z-index:4;
+    text-shadow:0 2px 10px #000;transition:opacity .8s}
+  .hint{position:absolute;left:0;right:0;bottom:52px;text-align:center;color:var(--ink);
+    font-size:13px;pointer-events:none;z-index:4;opacity:.85;text-shadow:0 2px 8px #000}
+  .log{position:absolute;left:18px;bottom:18px;z-index:5;display:flex;gap:6px;flex-wrap:wrap;max-width:60%}
+  .catchdot{width:22px;height:22px;border-radius:50%;border:2px solid rgba(255,255,255,.35);
+    box-shadow:0 2px 8px rgba(0,0,0,.5);cursor:pointer;transition:transform .2s}
+  .catchdot:hover{transform:scale(1.18)}
+  .bookBtn{position:absolute;right:18px;bottom:18px;z-index:5}
+
+  .overlay{position:absolute;inset:0;background:rgba(4,10,20,.72);backdrop-filter:blur(5px);
+    display:none;align-items:center;justify-content:center;z-index:10;padding:20px}
+  .overlay.on{display:flex}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:18px;max-width:460px;width:100%;
+    padding:26px 26px 22px;box-shadow:0 24px 60px rgba(0,0,0,.55);animation:pop .28s ease-out}
+  @keyframes pop{from{opacity:0;transform:translateY(14px) scale(.97)}to{opacity:1;transform:none}}
+  .fishTag{display:inline-flex;align-items:center;gap:8px;font-size:12px;color:var(--muted)}
+  .fishTag i{width:12px;height:12px;border-radius:50%;display:inline-block}
+  .wonder{font-size:18px;line-height:1.7;margin:16px 0 20px}
+  .linkrow{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+  .chip{font-size:12px;color:var(--muted);border:1px solid var(--line);padding:5px 10px;border-radius:999px}
+  .primary{border:none;background:var(--gold);color:#201400;font-weight:600;padding:9px 16px;
+    border-radius:999px;font-size:13px;cursor:pointer}
+  .primary:active{transform:translateY(1px)}
+  .ghost{border:1px solid var(--line);background:transparent;color:var(--ink);padding:9px 16px;
+    border-radius:999px;font-size:13px;cursor:pointer}
+  .bookTitle{font-size:16px;font-weight:600;margin-bottom:14px}
+  .bookList{max-height:50vh;overflow:auto;display:flex;flex-direction:column;gap:8px}
+  .bookItem{display:flex;align-items:center;gap:10px;padding:10px 12px;border:1px solid var(--line);
+    border-radius:10px;cursor:pointer}
+  .bookItem:hover{background:rgba(40,70,110,.35)}
+  .bookItem i{width:14px;height:14px;border-radius:50%;flex:none}
+  .bookItem .nm{font-size:13px;flex:1}
+  .bookItem .cn{font-size:11px;color:var(--muted)}
+  .empty{color:var(--muted);font-size:13px;text-align:center;padding:24px}
+  .closeX{float:right;cursor:pointer;color:var(--muted);font-size:20px;line-height:1;border:none;background:none}
+</style>
+</head>
+<body>
+<div id="wrap">
+  <canvas id="cv"></canvas>
+
+  <div class="top">
+    <div class="brand">Mr.Math · rests
+      <small id="sub">星河之下，休息时偶遇数学</small>
+    </div>
+    <div class="hud">
+      <button class="btn" id="langBtn">EN</button>
+      <button class="btn" id="homeBtn">阅读器 →</button>
+    </div>
+  </div>
+
+  <div class="ambient" id="ambient"></div>
+  <div class="hint" id="hint">点击水面抛竿 · 慢慢等，鱼会来</div>
+
+  <div class="log" id="log"></div>
+  <button class="btn bookBtn" id="bookBtn">图鉴 0</button>
+
+  <div class="overlay" id="cardOverlay">
+    <div class="card">
+      <div class="fishTag"><i id="cColor"></i><span id="cFish"></span></div>
+      <div class="wonder" id="cWonder"></div>
+      <div class="linkrow">
+        <span class="chip" id="cConcept"></span>
+        <button class="primary" id="cGo">去看看这个概念</button>
+        <button class="ghost" id="cClose">继续钓鱼</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="overlay" id="bookOverlay">
+    <div class="card">
+      <button class="closeX" id="bClose">×</button>
+      <div class="bookTitle" id="bTitle">偶遇图鉴</div>
+      <div class="bookList" id="bList"></div>
+    </div>
+  </div>
+</div>
+
+<script src="content/fishing.js"></script>
+<script>
+(function(){
+  const F = window.MRMATH_FISHING;
+  const cv = document.getElementById('cv');
+  const ctx = cv.getContext('2d');
+  let W=0,H=0,DPR=1;
+  let lang='zh';
+  let stars=[], fishes=[], ripples=[], bobber=null;
+  let caught=[];
+  let lastFishKind=null;
+  let t=0;
+
+  const T = {
+    zh:{ sub:'星河之下，休息时偶遇数学', hint:'点击水面抛竿 · 慢慢等，鱼会来',
+      go:'去看看这个概念', close:'继续钓鱼', book:'偶遇图鉴', empty:'还没有偶遇。抛一竿试试？',
+      home:'阅读器 →', surf:'水面之上，星河倒映', caught:'偶遇', again:'再抛一竿',
+      conceptTip:'这是阅读器里的真实概念，点开看九步讲解' },
+    en:{ sub:'Under the galaxy, meet math while you rest', hint:'Tap the water to cast · wait slowly, fish will come',
+      go:'See this concept', close:'Keep fishing', book:'Encounter codex', empty:'No encounters yet. Try a cast?',
+      home:'Reader →', surf:'Above the water, a mirrored galaxy', caught:'encounters', again:'Cast again',
+      conceptTip:'A real concept in the reader — open it for the 9-step walkthrough' }
+  };
+
+  function pickLang(){ try{ return localStorage.getItem('mrmath_lang')||'zh'; }catch(e){ return 'zh'; } }
+  function setLang(l){ lang=l; try{localStorage.setItem('mrmath_lang',l);}catch(e){} applyText(); }
+  function applyText(){
+    document.getElementById('sub').textContent=T[lang].sub;
+    document.getElementById('hint').textContent=T[lang].hint;
+    document.getElementById('cGo').textContent=T[lang].go;
+    document.getElementById('cClose').textContent=T[lang].close;
+    document.getElementById('homeBtn').textContent=T[lang].home;
+    document.getElementById('bTitle').textContent=T[lang].book;
+    document.getElementById('langBtn').textContent = lang==='zh'?'EN':'中文';
+    document.documentElement.lang = lang;
+    renderAmbient(); if(bobber) bobber.msg=null;
+  }
+
+  function sampleFish(){
+    const list=F.fish;
+    let total=list.reduce((s,f)=>s+f.weight,0), r=Math.random()*total;
+    for(const f of list){ r-=f.weight; if(r<=0) return f; }
+    return list[list.length-1];
+  }
+
+  function resize(){
+    DPR=Math.min(window.devicePixelRatio||1,2);
+    W=window.innerWidth; H=window.innerHeight;
+    cv.width=W*DPR; cv.height=H*DPR; ctx.setTransform(DPR,0,0,DPR,0,0);
+    buildStars();
+  }
+  function buildStars(){
+    stars=[];
+    const horizon=H*0.42;
+    const n=Math.floor(W*horizon/2600);
+    for(let i=0;i<n;i++){
+      stars.push({x:Math.random()*W,y:Math.random()*horizon,r:Math.random()*1.3+.3,
+        a:Math.random()*.7+.3,ph:Math.random()*6.28});
+    }
+  }
+
+  function spawnFish(){
+    const f=sampleFish();
+    const fromLeft=Math.random()<0.5;
+    const depth=0.45+Math.random()*0.5;
+    fishes.push({def:f,x:fromLeft?-40:W+40,y:H*(0.5+depth*0.42),
+      dir:fromLeft?1:-1,phase:Math.random()*6.28,speed:f.size*0.012+0.25+Math.random()*0.3});
+    if(fishes.length>14) fishes.shift();
+  }
+  setInterval(()=>{ if(Math.random()<0.75) spawnFish(); }, 1400);
+
+  function cast(px,py){
+    if(py < H*0.42) return;
+    bobber={x:px, y0:py, t:0, state:'sinking', caughtFish:null, hookY:py+70};
+    ripples.push({x:px,y:py,r:2,max:34,a:.8});
+    document.getElementById('hint').style.opacity='0';
+  }
+
+  function drawFishShape(f,x,y,dir,phase,scale){
+    const s=(f.size/24)*(scale||1);
+    ctx.save(); ctx.translate(x,y); ctx.scale(dir,1);
+    const wig=Math.sin(phase)*(0.16);
+    ctx.rotate(wig*0.25);
+    ctx.fillStyle=f.color;
+    ctx.globalAlpha=0.9;
+    ctx.beginPath();
+    ctx.ellipse(0,0,18*s,8*s,0,0,Math.PI*2);
+    ctx.fill();
+    ctx.beginPath();
+    ctx.moveTo(-16*s,0); ctx.lineTo(-27*s,-9*s); ctx.lineTo(-27*s,9*s); ctx.closePath(); ctx.fill();
+    ctx.globalAlpha=0.55;
+    ctx.fillStyle='#fff';
+    ctx.beginPath(); ctx.arc(9*s,-2*s,1.6*s,0,6.28); ctx.fill();
+    ctx.restore();
+  }
+
+  function renderAmbient(){
+    const arr=T[lang].ambient || (lang==='zh'?F.ambient_zh:F.ambient_en);
+    const el=document.getElementById('ambient');
+    el.textContent=arr[Math.floor(Math.random()*arr.length)];
+    el.style.opacity='1';
+  }
+  // ambient array keyed by language from data
+  T.zh.ambient=F.ambient_zh; T.en.ambient=F.ambient_en;
+
+  function draw(){
+    t+=0.016;
+    ctx.clearRect(0,0,W,H);
+    // sky gradient
+    const horizon=H*0.42;
+    const g=ctx.createLinearGradient(0,0,0,H);
+    g.addColorStop(0,'#081326'); g.addColorStop(0.42,'#12294a');
+    g.addColorStop(0.43,'#0c2340'); g.addColorStop(1,'#07182c');
+    ctx.fillStyle=g; ctx.fillRect(0,0,W,H);
+    // stars
+    for(const s of stars){
+      const tw=s.a*(0.6+0.4*Math.sin(t*1.5+s.ph));
+      ctx.globalAlpha=tw; ctx.fillStyle='#dfeaf7';
+      ctx.beginPath(); ctx.arc(s.x,s.y,s.r,0,6.28); ctx.fill();
+    }
+    ctx.globalAlpha=1;
+    // milky band
+    ctx.save(); ctx.globalAlpha=0.10; ctx.strokeStyle='#9fc4ff'; ctx.lineWidth=horizon*0.5;
+    ctx.beginPath(); ctx.moveTo(-50,horizon*0.2); ctx.quadraticCurveTo(W*0.5,horizon*0.65,W+50,horizon*0.15); ctx.stroke();
+    ctx.restore();
+    // horizon glow
+    ctx.strokeStyle='rgba(150,200,255,.25)'; ctx.lineWidth=1;
+    ctx.beginPath(); ctx.moveTo(0,horizon); ctx.lineTo(W,horizon); ctx.stroke();
+    // water shimmer
+    ctx.save(); ctx.globalAlpha=0.12; ctx.strokeStyle='#7fb0e0'; ctx.lineWidth=1;
+    for(let i=0;i<7;i++){
+      const yy=horizon+18+i*26;
+      ctx.beginPath();
+      for(let x=0;x<=W;x+=24){ const y=yy+Math.sin(x*0.02+t*1.2+i)*3; x===0?ctx.moveTo(x,y):ctx.lineTo(x,y); }
+      ctx.stroke();
+    }
+    ctx.restore();
+
+    // fishes
+    for(const f of fishes){
+      f.x+=f.dir*f.speed*F.config.fishSpeed*60*0.016;
+      f.phase+=0.12;
+      if((f.dir>0&&f.x>W+50)||(f.dir<0&&f.x<-50)) f.x=f.dir>0?-40:W+40;
+      ctx.globalAlpha=0.75;
+      drawFishShape(f.def,f.x,f.y,f.dir,f.phase,1);
+    }
+    ctx.globalAlpha=1;
+
+    // ripples
+    for(let i=ripples.length-1;i>=0;i--){
+      const r=ripples[i]; r.r+=0.6; r.a-=0.012;
+      if(r.a<=0){ ripples.splice(i,1); continue; }
+      ctx.globalAlpha=r.a; ctx.strokeStyle='#bfe0ff'; ctx.lineWidth=1.5;
+      ctx.beginPath(); ctx.ellipse(r.x,r.y,r.r,r.r*0.35,0,0,6.28); ctx.stroke();
+    }
+    ctx.globalAlpha=1;
+
+    // bobber: sine bobbing (trigonometry, literally)
+    if(bobber){
+      bobber.t+=0.016;
+      const amp=F.config.bobAmplitude, freq=F.config.bobFrequency;
+      const yy=bobber.y0+Math.sin(bobber.t*freq)*amp*(1-Math.exp(-bobber.t*2));
+      bobber.curY=yy;
+      ctx.strokeStyle='rgba(220,235,255,.5)'; ctx.lineWidth=1;
+      ctx.beginPath(); ctx.moveTo(bobber.x,0); ctx.lineTo(bobber.x,yy-8); ctx.stroke();
+      ctx.fillStyle='#e0503a'; ctx.beginPath(); ctx.arc(bobber.x,yy,6,0,6.28); ctx.fill();
+      ctx.fillStyle='#fff'; ctx.beginPath(); ctx.arc(bobber.x,yy-1,2,0,6.28); ctx.fill();
+    }
+    requestAnimationFrame(draw);
+  }
+
+  // catch logic on a timer while bobber is in water
+  setInterval(()=>{
+    if(!bobber || bobber.state!=='sinking' || bobber.t<2.2) return;
+    if(Math.random()<0.28){
+      const f=sampleFish();
+      bobber.state='caught';
+      ripples.push({x:bobber.x,y:bobber.curY,r:4,max:30,a:.9});
+      openCard(f);
+    }
+  },1000);
+
+  function openCard(f){
+    lastFishKind=f;
+    document.getElementById('cColor').style.background=f.color;
+    document.getElementById('cFish').textContent = lang==='zh'?f.name_zh:f.name_en;
+    document.getElementById('cWonder').textContent = lang==='zh'?f.wonder_zh:f.wonder_en;
+    const c=findConcept(f.conceptId);
+    document.getElementById('cConcept').textContent = c ? (lang==='zh'?c.title_zh:c.title_en) : f.conceptId;
+    document.getElementById('cardOverlay').classList.add('on');
+    if(!caught.find(x=>x.id===f.id)) caught.push(f);
+    renderLog();
+  }
+  function findConcept(id){
+    return (window.MRMATH_CONCEPTS||[]).find(c=>c.id===id)||null;
+  }
+  function closeCard(){
+    document.getElementById('cardOverlay').classList.remove('on');
+    bobber=null;
+    document.getElementById('hint').style.opacity='0.85';
+    document.getElementById('hint').textContent=T[lang].again;
+    setTimeout(()=>{ if(!bobber){ renderAmbient(); document.getElementById('hint').style.opacity='0.45'; } },2600);
+  }
+  function renderLog(){
+    const el=document.getElementById('log'); el.innerHTML='';
+    caught.forEach(f=>{
+      const d=document.createElement('div'); d.className='catchdot';
+      d.style.background=f.color;
+      d.title=lang==='zh'?f.name_zh:f.name_en;
+      d.onclick=()=>openCard(f);
+      el.appendChild(d);
+    });
+    document.getElementById('bookBtn').textContent=(lang==='zh'?'图鉴 ':'Codex ')+caught.length;
+  }
+  function openBook(){
+    const list=document.getElementById('bList'); list.innerHTML='';
+    if(!caught.length){ list.innerHTML='<div class="empty">'+T[lang].empty+'</div>'; }
+    else caught.forEach(f=>{
+      const c=findConcept(f.conceptId);
+      const it=document.createElement('div'); it.className='bookItem';
+      it.innerHTML='<i style="background:'+f.color+'"></i><span class="nm">'+
+        (lang==='zh'?f.name_zh:f.name_en)+'</span><span class="cn">'+
+        (c?(lang==='zh'?c.title_zh:c.title_en):'')+'</span>';
+      it.onclick=()=>{ document.getElementById('bookOverlay').classList.remove('on'); openCard(f); };
+      list.appendChild(it);
+    });
+    document.getElementById('bookOverlay').classList.add('on');
+  }
+
+  function goConcept(){
+    if(!lastFishKind) return;
+    try{ localStorage.setItem('mrmath_open',lastFishKind.conceptId); }catch(e){}
+    window.location.href='index.html';
+  }
+
+  document.getElementById('cv').addEventListener('pointerdown',e=>{
+    cast(e.clientX,e.clientY);
+  });
+  document.getElementById('langBtn').onclick=()=>setLang(lang==='zh'?'en':'zh');
+  document.getElementById('homeBtn').onclick=()=>{ window.location.href='index.html'; };
+  document.getElementById('cClose').onclick=closeCard;
+  document.getElementById('cGo').onclick=goConcept;
+  document.getElementById('bookBtn').onclick=openBook;
+  document.getElementById('bClose').onclick=()=>document.getElementById('bookOverlay').classList.remove('on');
+  window.addEventListener('resize',resize);
+
+  resize(); setLang(pickLang()); renderLog();
+  // keep hint visible until first cast
+  setTimeout(renderAmbient,600);
+  requestAnimationFrame(draw);
+})();
+</script>
+</body>
+</html>
