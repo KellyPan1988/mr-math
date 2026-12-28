@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title> approach · 逼近引擎 / Approach Engine </title>
+<style>
+  :root{
+    --ink:#e8eef5; --muted:#9fb0c4; --deep:#0a1626; --deep2:#102440;
+    --gold:#e0a526; --line:rgba(160,190,220,.22); --card:rgba(16,36,64,.94);
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%;overflow:hidden;background:var(--deep);color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+  #wrap{position:relative;width:100%;height:100%}
+  canvas{display:block;width:100%;height:100%}
+  .top{position:absolute;top:0;left:0;right:0;padding:12px 18px 8px;z-index:6}
+  .toprow{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+  .brand{font-size:15px;font-weight:600;letter-spacing:.5px;text-shadow:0 2px 8px #000}
+  .brand small{display:block;font-size:11px;font-weight:400;color:var(--muted);margin-top:3px}
+  .hud{display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
+  .btn{border:1px solid var(--line);background:rgba(10,22,38,.72);color:var(--ink);
+    padding:7px 12px;border-radius:999px;font-size:12px;cursor:pointer;backdrop-filter:blur(6px)}
+  .btn:hover{background:rgba(30,60,96,.85)}
+  .btn:active{transform:translateY(1px)}
+  .levels{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px;pointer-events:auto}
+  .lvl{position:relative;border:1px solid var(--line);background:rgba(10,22,38,.6);color:var(--muted);
+    padding:5px 10px;border-radius:999px;font-size:11px;cursor:pointer;backdrop-filter:blur(6px)}
+  .lvl:hover{color:var(--ink)}
+  .lvl.on{color:var(--ink);border-color:var(--gold);background:rgba(224,165,38,.16)}
+  .lvl .dot{display:inline-block;width:6px;height:6px;border-radius:50%;margin-right:5px;vertical-align:middle}
+  .lvl .seen{position:absolute;top:-2px;right:-2px;width:7px;height:7px;border-radius:50%;background:#62c99d}
+
+  .panel{position:absolute;left:16px;right:16px;bottom:16px;z-index:6;
+    background:rgba(10,22,38,.86);border:1px solid var(--line);border-radius:16px;
+    padding:14px 18px 16px;backdrop-filter:blur(8px)}
+  .phead{display:flex;justify-content:space-between;align-items:baseline;gap:14px;flex-wrap:wrap}
+  .formula{font-family:"Cambria Math","Times New Roman",Georgia,serif;font-size:16px;letter-spacing:.3px}
+  .modeTag{font-size:11px;color:var(--muted)}
+  .sliderrow{display:flex;align-items:center;gap:14px;margin-top:12px}
+  .sliderrow label{font-size:12px;color:var(--muted);white-space:nowrap}
+  input[type=range]{flex:1;accent-color:var(--gold);height:22px;cursor:pointer}
+  .param{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12px;
+    color:var(--gold);min-width:96px;text-align:right;white-space:nowrap}
+  .readout{display:flex;gap:20px;flex-wrap:wrap;align-items:baseline;margin-top:10px;
+    padding-top:10px;border-top:1px solid var(--line)}
+  .metric{display:flex;flex-direction:column;gap:2px}
+  .metric span{font-size:11px;color:var(--muted)}
+  .metric b{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:16px;font-weight:500}
+  .metric.err b{color:#62c99d}
+  .ambient{font-size:12px;color:var(--muted);margin-left:auto;max-width:320px;text-align:right;line-height:1.5}
+  .revealBtn{border:1px solid var(--line);background:transparent;color:var(--ink);
+    padding:5px 10px;border-radius:999px;font-size:11px;cursor:pointer;white-space:nowrap}
+
+  .overlay{position:absolute;inset:0;background:rgba(4,10,20,.72);backdrop-filter:blur(5px);
+    display:none;align-items:center;justify-content:center;z-index:10;padding:20px}
+  .overlay.on{display:flex}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:18px;max-width:470px;width:100%;
+    padding:26px 26px 22px;box-shadow:0 24px 60px rgba(0,0,0,.55);animation:pop .28s ease-out}
+  @keyframes pop{from{opacity:0;transform:translateY(14px) scale(.97)}to{opacity:1;transform:none}}
+  .tag{display:inline-flex;align-items:center;gap:8px;font-size:12px;color:var(--muted)}
+  .tag i{width:12px;height:12px;border-radius:50%;display:inline-block}
+  .wonder{font-size:17px;line-height:1.75;margin:16px 0 20px}
+  .proof{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12px;
+    color:var(--gold);margin-bottom:14px;line-height:1.5}
+  .linkrow{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+  .chip{font-size:12px;color:var(--muted);border:1px solid var(--line);padding:5px 10px;border-radius:999px}
+  .primary{border:none;background:var(--gold);color:#201400;font-weight:600;padding:9px 16px;
+    border-radius:999px;font-size:13px;cursor:pointer}
+  .primary:active{transform:translateY(1px)}
+  .ghost{border:1px solid var(--line);background:transparent;color:var(--ink);padding:9px 16px;
+    border-radius:999px;font-size:13px;cursor:pointer}
+  .bookTitle{font-size:16px;font-weight:600;margin-bottom:14px}
+  .bookList{max-height:52vh;overflow:auto;display:flex;flex-direction:column;gap:8px}
+  .bookItem{display:flex;align-items:center;gap:10px;padding:10px 12px;border:1px solid var(--line);
+    border-radius:10px;cursor:pointer}
+  .bookItem:hover{background:rgba(40,70,110,.35)}
+  .bookItem i{width:14px;height:14px;border-radius:50%;flex:none}
+  .bookItem .nm{font-size:13px;flex:1}
+  .bookItem .cn{font-size:11px;color:var(--muted)}
+  .empty{color:var(--muted);font-size:13px;text-align:center;padding:24px}
+  .closeX{float:right;cursor:pointer;color:var(--muted);font-size:20px;line-height:1;border:none;background:none}
+  @media(max-width:640px){
+    .brand small,.modeTag,.ambient{display:none}
+    .levels{max-height:76px;overflow:auto}
+    .panel{padding:12px 14px}
+    .formula{font-size:14px}
+  }
+</style>
+</head>
+<body>
+<div id="wrap">
+  <canvas id="cv"></canvas>
+
+  <div class="top">
+    <div class="toprow">
+      <div class="brand">Mr.Math · 逼近
+        <small id="sub">把精度推高，看它究竟去往哪里</small>
+      </div>
+      <div class="hud">
+        <button class="btn" id="bookBtn">图鉴 0</button>
+        <button class="btn" id="restBtn">去休息 →</button>
+        <button class="btn" id="homeBtn">阅读器 →</button>
+        <button class="btn" id="langBtn">EN</button>
+      </div>
+    </div>
+    <div class="levels" id="levels"></div>
+  </div>
+
+  <div class="panel">
+    <div class="phead">
+      <div class="formula" id="formula"></div>
+      <div class="modeTag" id="modeTag"></div>
+    </div>
+    <div class="sliderrow">
+      <label id="precLabel">精度</label>
+      <input type="range" id="slider" min="0" max="100" value="0" step="1">
+      <div class="param" id="param"></div>
+    </div>
+    <div class="readout">
+      <div class="metric"><span id="curLab">当前近似值</span><b id="curVal">—</b></div>
+      <div class="metric"><span id="tarLab">目标真值</span><b id="tarVal">—</b></div>
+      <div class="metric err"><span id="errLab">误差 |Δ|</span><b id="errVal">—</b></div>
+      <div class="ambient" id="ambient"></div>
+      <button class="revealBtn" id="revealBtn">回看顿悟</button>
+    </div>
+  </div>
+
+  <div class="overlay" id="cardOverlay">
+    <div class="card">
+      <div class="tag"><i id="cColor"></i><span id="cTitle"></span></div>
+      <div class="wonder" id="cWonder"></div>
+      <div class="proof" id="cProof"></div>
+      <div class="linkrow">
+        <span class="chip" id="cConcept"></span>
+        <button class="primary" id="cGo">去看看这个概念</button>
+        <button class="ghost" id="cClose">继续逼近</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="overlay" id="bookOverlay">
+    <div class="card">
+      <button class="closeX" id="bClose">×</button>
+      <div class="bookTitle" id="bTitle">顿悟图鉴</div>
+      <div class="bookList" id="bList"></div>
+    </div>
+  </div>
+</div>
+
+<script src="content/concepts.js"></script>
+<script src="content/approach.js"></script>
+<script>
+(function(){
+  const A = window.MRMATH_APPROACH;
+  const cv = document.getElementById('cv');
+  const ctx = cv.getContext('2d');
+  let W=0,H=0,DPR=1;
+  let lang='zh';
+  let idx=0, precision=0, revealed=new Set();
+  let stars=[];
+  let currentState=null;
+
+  const T = {
+    zh:{ sub:'把精度推高，看它究竟去往哪里', prec:'精度', go:'去看看这个概念',
+      close:'继续逼近', book:'顿悟图鉴', empty:'推高精度，第一次顿悟等着你。',
+      home:'阅读器 →', rest:'去休息 →', cur:'当前近似值', tar:'目标真值', err:'误差 |Δ|',
+      review:'回看顿悟', seen:'已顿悟', cardTag:'一次顿悟', ambientTip:'拖动滑块，别急着看答案' },
+    en:{ sub:'Push precision higher and see where it heads', prec:'Precision', go:'See this concept',
+      close:'Keep approaching', book:'Insight codex', empty:'Raise precision — the first insight awaits.',
+      home:'Reader →', rest:'Take a break →', cur:'Current value', tar:'True value', err:'Error |Δ|',
+      review:'Replay insight', seen:'Insight seen', cardTag:'An insight', ambientTip:'Drag the slider; do not rush to the answer' }
+  };
+
+  function pickLang(){ try{ return localStorage.getItem('mrmath_lang')||'zh'; }catch(e){ return 'zh'; } }
+  function setLang(l){ lang=l; try{localStorage.setItem('mrmath_lang',l);}catch(e){} applyText(); }
+  function ch(){ return A.challenges[idx]; }
+  function modeOf(m){ return A.modes.find(x=>x.id===m); }
+  function locale(o,k){ return o[k+'_'+lang] || o[k+'_zh']; }
+
+  function applyText(){
+    const t=T[lang], c=ch(), m=modeOf(c.mode);
+    document.getElementById('sub').textContent=t.sub;
+    document.getElementById('precLabel').textContent=t.prec;
+    document.getElementById('curLab').textContent=t.cur;
+    document.getElementById('tarLab').textContent=t.tar;
+    document.getElementById('errLab').textContent=t.err;
+    document.getElementById('cGo').textContent=t.go;
+    document.getElementById('cClose').textContent=t.close;
+    document.getElementById('homeBtn').textContent=t.home;
+    document.getElementById('restBtn').textContent=t.rest;
+    document.getElementById('bTitle').textContent=t.book;
+    document.getElementById('revealBtn').textContent=t.review;
+    document.getElementById('langBtn').textContent=lang==='zh'?'EN':'中文';
+    document.getElementById('modeTag').textContent=locale(m,'name')+' · '+locale(m,'desc');
+    document.documentElement.lang=lang;
+    renderLevels(); renderAmbient(); updateReadout();
+  }
+
+  function renderLevels(){
+    const el=document.getElementById('levels'); el.innerHTML='';
+    A.modes.forEach(m=>{
+      A.challenges.forEach((c,ci)=>{
+        if(c.mode!==m.id) return;
+        const b=document.createElement('button');
+        b.className='lvl'+(ci===idx?' on':'');
+        b.innerHTML='<i class="dot" style="background:'+c.color+'"></i>'+locale(c,'title');
+        if(revealed.has(c.id)){
+          const s=document.createElement('span'); s.className='seen';
+          s.title=T[lang].seen; b.appendChild(s);
+        }
+        b.onclick=()=>selectLevel(ci);
+        el.appendChild(b);
+      });
+    });
+  }
+  function selectLevel(ci){
+    idx=ci; precision=0;
+    document.getElementById('slider').value='0';
+    document.getElementById('slider').style.accentColor=ch().color;
+    applyText();
+  }
+
+  function fmtErr(v){
+    if(v<1e-9) return '0.000000';
+    if(v<0.0001) return v.toExponential(2);
+    return v.toFixed(5);
+  }
+  function fmtVal(v){
+    if(Math.abs(v)<1e-9) return '0';
+    if(Math.abs(v)>=1000 || Math.abs(v)<0.0001) return v.toExponential(4);
+    return v.toFixed(6);
+  }
+  function nFromP(p){ return Math.round(2*Math.pow(2,(p/100)*9)); }
+  function hFromP(p){ return Math.pow(10,-(p/100)*3); }
+
+  // 返回 { current, param } —— 数学计算与真相源 target 对照
+  function evaluate(c,p){
+    const n=nFromP(p), h=hFromP(p), u=p/100;
+    switch(c.kind){
+      case 'zeno': return { current:1-Math.pow(2,-n), param:'n = '+n };
+      case 'inv_n': return { current:1/n, param:'n = '+n };
+      case 'sinc': return { current:Math.sin(h)/h, param:'x = '+h.toFixed(4) };
+      case 'parabola': {
+        const nn=Math.min(n,1024);
+        let s=0; for(let i=1;i<=nn;i++) s+=(i/nn)*(i/nn)*(1/nn);
+        return { current:s, param:'n = '+nn+' 片'+(lang==='en'?' slices':'') };
+      }
+      case 'sine_area': {
+        const nn=Math.min(n,1024), dx=Math.PI/nn;
+        let s=0; for(let i=0;i<nn;i++) s+=Math.sin((i+0.5)*dx)*dx;
+        return { current:s, param:'n = '+nn+' 片'+(lang==='en'?' slices':'') };
+      }
+      case 'ftc': return { current:(Math.pow(1+h,3)-1)/3/h, param:'h = '+h.toFixed(4) };
+      case 'secant': return { current:2+h, param:'h = '+h.toFixed(4) };
+      case 'sine_slope': return { current:(Math.cos(h)-1)/h, param:'h = '+h.toFixed(4) };
+      case 'mvt': {
+        const cc=1-Math.pow(1-u,3);
+        return { current:2*cc, param:'c = '+cc.toFixed(3) };
+      }
+    }
+    return { current:0, param:'' };
+  }
+
+  function updateReadout(){
+    const c=ch(), st=evaluate(c,precision);
+    currentState=st;
+    document.getElementById('curVal').textContent=fmtVal(st.current);
+    document.getElementById('tarVal').textContent=fmtVal(c.target)+'  ('+c.targetLabel+')';
+    const err=Math.abs(st.current-c.target);
+    document.getElementById('errVal').textContent=(c.kind==='zeno'&&err===0)?'< 1e-15':fmtErr(err);
+    document.getElementById('param').textContent=st.param;
+    document.getElementById('formula').textContent=c.formula;
+    document.getElementById('revealBtn').style.display=revealed.has(c.id)?'inline-block':'none';
+  }
+
+  function renderAmbient(){
+    const arr=lang==='zh'?A.ambient_zh:A.ambient_en;
+    document.getElementById('ambient').textContent=arr[idx%arr.length];
+  }
+
+  function resize(){
+    DPR=Math.min(window.devicePixelRatio||1,2);
+    W=window.innerWidth; H=window.innerHeight;
+    cv.width=W*DPR; cv.height=H*DPR;
+    cv.style.width=W+'px'; cv.style.height=H+'px';
+    ctx.setTransform(DPR,0,0,DPR,0,0);
+    stars=[];
+    for(let i=0;i<70;i++) stars.push({x:Math.random()*W,y:Math.random()*H*0.7,r:Math.random()*1.2+0.3,a:Math.random()*0.5+0.15});
+  }
+
+  function geo(){
+    const top=Math.min(150, H*0.24), bottom=H-178;
+    return { left:46, right:W-46, top:top, bottom:Math.max(top+120,bottom),
+      w:W-92, h:Math.max(120,bottom-top) };
+  }
+  function mx(g,x,x0,x1){ return g.left+(x-x0)/(x1-x0)*g.w; }
+  function my(g,y,y0,y1){ return g.bottom-(y-y0)/(y1-y0)*g.h; }
+  function axes(g,x0,x1,y0,y1){
+    ctx.strokeStyle='rgba(160,190,220,.18)'; ctx.lineWidth=1;
+    for(let i=0;i<=4;i++){
+      const y=y0+(y1-y0)*i/4, py=my(g,y,y0,y1);
+      ctx.beginPath(); ctx.moveTo(g.left,py); ctx.lineTo(g.right,py); ctx.stroke();
+    }
+    ctx.strokeStyle='rgba(160,190,220,.42)';
+    ctx.beginPath(); ctx.moveTo(g.left-6,my(g,0,y0,y1)); ctx.lineTo(g.right+6,my(g,0,y0,y1)); ctx.stroke();
+    ctx.fillStyle='rgba(159,176,196,.75)'; ctx.font='11px ui-monospace,Menlo,monospace';
+    ctx.fillText('0',g.left-2,my(g,0,y0,y1)+14);
+    ctx.fillText(String(x1),mx(g,x1,x0,x1)-12,my(g,0,y0,y1)+14);
+  }
+  function label(x,y,txt,color){
+    ctx.fillStyle=color||'#e8eef5'; ctx.font='12px ui-monospace,Menlo,monospace';
+    ctx.fillText(txt,x,y);
+  }
+  function point(x,y,color,r){
+    ctx.fillStyle=color; ctx.beginPath(); ctx.arc(x,y,r||5,0,6.283); ctx.fill();
+  }
+  function line(x1,y1,x2,y2,color,width,dash){
+    ctx.save(); ctx.strokeStyle=color; ctx.lineWidth=width||1.5;
+    if(dash) ctx.setLineDash(dash);
+    ctx.beginPath(); ctx.moveTo(x1,y1); ctx.lineTo(x2,y2); ctx.stroke(); ctx.restore();
+  }
+
+  function draw(){
+    ctx.clearRect(0,0,W,H);
+    ctx.fillStyle='#0a1626'; ctx.fillRect(0,0,W,H);
+    stars.forEach(s=>{ ctx.fillStyle='rgba(210,230,255,'+s.a+')'; ctx.beginPath(); ctx.arc(s.x,s.y,s.r,0,6.283); ctx.fill(); });
+
+    const c=ch(), g=geo(), n=nFromP(precision), h=hFromP(precision), col=c.color;
+    ctx.save();
+    switch(c.kind){
+      case 'zeno': {
+        const x0=g.left+20, x1=g.right-20, y=my(g,0.5,0,1);
+        line(x0,y-26,x0,y+26,'rgba(160,190,220,.5)',1);
+        line(x1,y-26,x1,y+26,'rgba(224,165,38,.8)',1.5,[4,4]);
+        const vis=Math.min(n,28);
+        let cur=x0;
+        for(let i=1;i<=vis;i++){
+          const seg=(x1-x0)/Math.pow(2,i);
+          ctx.fillStyle=i%2?col:'rgba(91,127,199,.85)';
+          ctx.fillRect(cur,y-14,Math.max(seg,0.6),28);
+          cur+=seg;
+        }
+        if(n>vis){
+          ctx.fillStyle=col;
+          ctx.fillRect(cur,y-14,Math.max(x1-cur,0.6),28);
+        }
+        const truePos=x0+(1-Math.pow(2,-n))*(x1-x0);
+        label(x0,y+46,'0','rgba(159,176,196,.8)');
+        label(x1-12,y+46,'1','rgba(224,165,38,.95)');
+        label(x0,y-34,(lang==='zh'?'未走完的部分 = 2⁻ⁿ':'Remaining = 2⁻ⁿ')+'  /  n = '+n,col);
+        point(truePos,y,'#ffffff',4);
+        break;
+      }
+      case 'inv_n': {
+        axes(g,0,1,0,1);
+        const x1=mx(g,1,0,1), x0=mx(g,0,0,1);
+        const vis=Math.min(n,40);
+        for(let i=1;i<=vis;i++){
+          const px=mx(g,1/i,0,1), py=my(g,0,0,1);
+          point(px,py,col,i===n?6:3);
+        }
+        const px=mx(g,1/n,0,1), py=my(g,0,0,1);
+        line(px,py-18,px,py+18,'rgba(255,255,255,.6)',1);
+        const insetW=Math.min(210,g.w*0.42), insetH=84;
+        const ix=g.right-insetW-14, iy=g.top+14;
+        ctx.fillStyle='rgba(16,36,64,.9)'; ctx.strokeStyle='rgba(160,190,220,.35)'; ctx.lineWidth=1;
+        ctx.beginPath(); ctx.roundRect(ix,iy,insetW,insetH,10); ctx.fill(); ctx.stroke();
+        line(ix+14,iy+insetH-18,ix+insetW-14,iy+insetH-18,'rgba(160,190,220,.5)',1);
+        const zx=ix+14+(insetW-28)*(1/n)/((3/n)+0.0001);
+        point(Math.min(ix+insetW-22,zx),iy+insetH-18,col,6);
+        label(ix+14,iy+20,(lang==='zh'?'放大镜：仍未到 0':'Zoom: still not 0')+'  ·  1/n = '+fmtVal(1/n),col);
+        label(ix+14,iy+insetH-4,'0', 'rgba(159,176,196,.8)');
+        break;
+      }
+      case 'sinc': {
+        const xmin=-4,xmax=4,ymin=-0.4,ymax=1.35;
+        axes(g,xmin,xmax,ymin,ymax);
+        const y1=my(g,1,ymin,ymax);
+        line(g.left,y1,g.right,y1,'rgba(224,165,38,.45)',1,[4,4]);
+        ctx.strokeStyle=col; ctx.lineWidth=2; ctx.beginPath();
+        let started=false;
+        for(let px=g.left;px<=g.right;px+=2){
+          const x=xmin+(px-g.left)/g.w*(xmax-xmin);
+          if(Math.abs(x)<0.015) { started=false; continue; }
+          const y=Math.sin(x)/x, py=my(g,y,ymin,ymax);
+          if(!started){ ctx.moveTo(px,py); started=true; } else ctx.lineTo(px,py);
+        }
+        ctx.stroke();
+        const zx=mx(g,0,xmin,xmax);
+        ctx.strokeStyle=col; ctx.lineWidth=1.5; ctx.beginPath(); ctx.arc(zx,y1,5,0,6.283); ctx.stroke();
+        const cx=mx(g,h,xmin,xmax), cy=my(g,Math.sin(h)/h,ymin,ymax);
+        line(cx,cy,zx,y1,'rgba(255,255,255,.35)',1,[3,3]);
+        point(cx,cy,'#ffffff',5);
+        label(zx+8,y1-10,(lang==='zh'?'这个洞的高度是 1':'The hole sits at height 1'),'rgba(224,165,38,.95)');
+        break;
+      }
+      case 'parabola': case 'sine_area': {
+        const isSin=c.kind==='sine_area';
+        const xmax=isSin?Math.PI:1, ymax=isSin?1.25:1.15;
+        axes(g,0,xmax,0,ymax);
+        const nn=Math.min(n,160), dx=xmax/nn;
+        const f=x=>isSin?Math.sin(x):x*x;
+        ctx.strokeStyle=col; ctx.lineWidth=1; ctx.fillStyle=isSin?'rgba(138,92,196,.28)':'rgba(194,82,125,.28)';
+        for(let i=0;i<nn;i++){
+          const xa=i*dx, xb=(i+1)*dx;
+          const hv=isSin?f((i+0.5)*dx):f(xb);
+          const px=mx(g,xa,0,xmax), pw=Math.max(mx(g,xb,0,xmax)-px,0.5);
+          const py=my(g,hv,0,ymax), ph=my(g,0,0,ymax)-py;
+          ctx.fillRect(px,py,pw,ph);
+          if(nn<=60){ ctx.strokeRect(px,py,pw,ph); }
+        }
+        ctx.strokeStyle='rgba(232,238,245,.9)'; ctx.lineWidth=2; ctx.beginPath();
+        for(let i=0;i<=160;i++){
+          const x=xmax*i/160, px=mx(g,x,0,xmax), py=my(g,f(x),0,ymax);
+          if(i===0) ctx.moveTo(px,py); else ctx.lineTo(px,py);
+        }
+        ctx.stroke();
+        label(g.left+8,g.top+14,(lang==='zh'?'切片数 ':'Slices ')+nn+'  ·  '+(lang==='zh'?'真值 ':'true ')+c.targetLabel,col);
+        break;
+      }
+      case 'ftc': {
+        const mid=(g.top+g.bottom)/2, upper={...g,bottom:mid-16}, lower={...g,top:mid+16};
+        axes(upper,0,2,0,4); axes(lower,0,2,0,3);
+        ctx.strokeStyle=col; ctx.lineWidth=2;
+        ctx.beginPath();
+        for(let i=0;i<=100;i++){ const x=2*i/100, px=mx(upper,x,0,2), py=my(upper,x*x,0,4); i?ctx.lineTo(px,py):ctx.moveTo(px,py); }
+        ctx.stroke();
+        const bw=Math.max(mx(upper,1+h,0,2)-mx(upper,1,0,2),1);
+        ctx.fillStyle='rgba(201,106,63,.45)';
+        ctx.fillRect(mx(upper,1,0,2),my(upper,1,0,4),bw,my(upper,0,0,4)-my(upper,1,0,4));
+        label(upper.left+8,upper.top+14,(lang==='zh'?'正在加进来的高度 f(1)=1':'Strip height f(1)=1'),col);
+        ctx.strokeStyle='#5b7fc7'; ctx.lineWidth=2; ctx.beginPath();
+        for(let i=0;i<=100;i++){ const x=2*i/100, px=mx(lower,x,0,2), py=my(lower,x*x*x/3,0,3); i?ctx.lineTo(px,py):ctx.moveTo(px,py); }
+        ctx.stroke();
+        const p1x=mx(lower,1,0,2), p1y=my(lower,1/3,0,3);
+        const p2x=mx(lower,1+h,0,2), p2y=my(lower,Math.pow(1+h,3)/3,0,3);
+        const sFtc=(p2y-p1y)/Math.max(p2x-p1x,0.001);
+        const xa=lower.left+16, xb=lower.right-16;
+        line(xa,p1y+sFtc*(xa-p1x),xb,p1y+sFtc*(xb-p1x),'rgba(224,165,38,.9)',1.5);
+        point(p1x,p1y,col,5); point(p2x,p2y,'#ffffff',4);
+        label(lower.left+8,lower.top+14,(lang==='zh'?'累积面积 S(x) 的割线斜率 = 薄条高度':'Slope of S(x) = strip height'),'rgba(224,165,38,.95)');
+        break;
+      }
+      case 'secant': case 'sine_slope': {
+        const isSin=c.kind==='sine_slope';
+        const x0=isSin?0:0, x1=isSin?Math.PI:2.3, ymin=isSin?-0.2:-0.5, ymax=isSin?1.4:5.4;
+        axes(g,x0,x1,ymin,ymax);
+        const xf=isSin?Math.PI/2:1, f=x=>isSin?Math.sin(x):x*x;
+        ctx.strokeStyle='rgba(232,238,245,.85)'; ctx.lineWidth=2; ctx.beginPath();
+        for(let i=0;i<=160;i++){ const x=x0+(x1-x0)*i/160, px=mx(g,x,x0,x1), py=my(g,f(x),ymin,ymax); i?ctx.lineTo(px,py):ctx.moveTo(px,py); }
+        ctx.stroke();
+        const pxf=mx(g,xf,x0,x1), pyf=my(g,f(xf),ymin,ymax);
+        const xq=xf+h, pxq=mx(g,xq,x0,x1), pyq=my(g,f(xq),ymin,ymax);
+        const slope=(f(xq)-f(xf))/h;
+        const pxPer=g.w/(x1-x0), pyPer=g.h/(ymax-ymin);
+        const sSec=-slope*pyPer/pxPer;
+        line(g.left,pyf+sSec*(g.left-pxf),g.right,pyf+sSec*(g.right-pxf),col,2);
+        const tSlope=isSin?0:2*xf;
+        const sTan=-tSlope*pyPer/pxPer;
+        line(g.left,pyf+sTan*(g.left-pxf),g.right,pyf+sTan*(g.right-pxf),
+          'rgba(224,165,38,.85)',1.4,[5,5]);
+        point(pxf,pyf,'#ffffff',5); point(pxq,pyq,col,5);
+        label(g.left+8,g.top+14,(lang==='zh'?'割线 ':'Secant ')+fmtVal(slope)+'  →  '+(lang==='zh'?'切线 ':'tangent ')+c.targetLabel,col);
+        break;
+      }
+      case 'mvt': {
+        const x0=0,x1=2,ymin=-0.5,ymax=4.6;
+        axes(g,x0,x1,ymin,ymax);
+        ctx.strokeStyle='rgba(232,238,245,.85)'; ctx.lineWidth=2; ctx.beginPath();
+        for(let i=0;i<=120;i++){ const x=2*i/120, px=mx(g,x,x0,x1), py=my(g,x*x,ymin,ymax); i?ctx.lineTo(px,py):ctx.moveTo(px,py); }
+        ctx.stroke();
+        line(mx(g,0,x0,x1),my(g,0,ymin,ymax),mx(g,2,x0,x1),my(g,4,ymin,ymax),'rgba(224,165,38,.9)',1.8);
+        const cc=1-Math.pow(1-precision/100,3), pxc=mx(g,cc,x0,x1), pyc=my(g,cc*cc,ymin,ymax);
+        const tslope=2*cc, pxPerUnit=g.w/(x1-x0), pyPerUnit=g.h/(ymax-ymin);
+        const sMvt=-tslope*pyPerUnit/pxPerUnit;
+        line(g.left,pyc+sMvt*(g.left-pxc),g.right,pyc+sMvt*(g.right-pxc),col,2);
+        point(pxc,pyc,'#ffffff',6);
+        label(g.left+8,g.top+14,(lang==='zh'?'割线斜率 2  ·  切线斜率 ':'Secant slope 2  ·  tangent slope ')+fmtVal(tslope),col);
+        break;
+      }
+    }
+    ctx.restore();
+    requestAnimationFrame(draw);
+  }
+
+  function openCard(c,showProof){
+    document.getElementById('cColor').style.background=c.color;
+    document.getElementById('cTitle').textContent=locale(c,'title');
+    document.getElementById('cWonder').textContent=locale(c,'wonder');
+    document.getElementById('cProof').textContent=showProof?(c.formula+'   →   '+currentState.param):'';
+    const cc=(window.MRMATH_CONCEPTS||[]).find(x=>x.id===c.conceptId);
+    document.getElementById('cConcept').textContent=cc?(lang==='zh'?cc.title_zh:cc.title_en):c.conceptId;
+    document.getElementById('cardOverlay').classList.add('on');
+    revealed.add(c.id);
+    document.getElementById('bookBtn').textContent=(lang==='zh'?'图鉴 ':'Codex ')+revealed.size;
+    renderLevels(); updateReadout();
+  }
+  function closeCard(){ document.getElementById('cardOverlay').classList.remove('on'); }
+  function goConcept(){
+    try{ localStorage.setItem('mrmath_open',ch().conceptId); }catch(e){}
+    window.location.href='index.html';
+  }
+  function openBook(){
+    const el=document.getElementById('bList'); el.innerHTML='';
+    if(!revealed.size){ el.innerHTML='<div class="empty">'+T[lang].empty+'</div>'; }
+    else A.challenges.forEach(c=>{
+      if(!revealed.has(c.id)) return;
+      const cc=(window.MRMATH_CONCEPTS||[]).find(x=>x.id===c.conceptId);
+      const it=document.createElement('div'); it.className='bookItem';
+      it.innerHTML='<i style="background:'+c.color+'"></i><span class="nm">'+locale(c,'title')+
+        '</span><span class="cn">'+(cc?(lang==='zh'?cc.title_zh:cc.title_en):'')+'</span>';
+      it.onclick=()=>{
+        document.getElementById('bookOverlay').classList.remove('on');
+        idx=A.challenges.indexOf(c); precision=100;
+        document.getElementById('slider').value='100';
+        document.getElementById('slider').style.accentColor=c.color;
+        applyText(); updateReadout(); openCard(c,true);
+      };
+      el.appendChild(it);
+    });
+    document.getElementById('bookOverlay').classList.add('on');
+  }
+
+  document.getElementById('slider').addEventListener('input',e=>{
+    precision=Number(e.target.value);
+    updateReadout();
+    const c=ch();
+    if(precision>=A.config.revealAt && !revealed.has(c.id)){
+      setTimeout(()=>openCard(c,true),420);
+    }
+  });
+  document.getElementById('langBtn').onclick=()=>setLang(lang==='zh'?'en':'zh');
+  document.getElementById('homeBtn').onclick=()=>{ window.location.href='index.html'; };
+  document.getElementById('restBtn').onclick=()=>{ window.location.href='fishing.html'; };
+  document.getElementById('cClose').onclick=closeCard;
+  document.getElementById('cGo').onclick=goConcept;
+  document.getElementById('bookBtn').onclick=openBook;
+  document.getElementById('bClose').onclick=()=>document.getElementById('bookOverlay').classList.remove('on');
+  document.getElementById('revealBtn').onclick=()=>openCard(ch(),true);
+  window.addEventListener('resize',resize);
+
+  resize();
+  setLang(pickLang());
+  document.getElementById('slider').style.accentColor=ch().color;
+  updateReadout();
+  requestAnimationFrame(draw);
+})();
+</script>
+</body>
+</html>

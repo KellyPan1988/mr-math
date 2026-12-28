@@ -21,6 +21,7 @@ const meta = readJson('meta.json');
 const concepts = readJson('concepts.json');
 const seedIds = new Set(readJson('seed-ids.json'));
 const fishing = readJson('fishing.json');
+const approach = readJson('approach.json');
 
 const HEADER = '/* 生成文件，请勿手改。真相源：data/*.json；修改后运行 node scripts/build.js */\n';
 const META_KEYS = Object.keys(meta);
@@ -38,6 +39,10 @@ fs.writeFileSync(path.join(CONTENT, 'concepts.js'), core, 'utf8');
 // 1b. fishing.js：钓鱼游戏切片真相源，供 file:// 直接加载
 let fishingJs = HEADER + 'window.MRMATH_FISHING = ' + JSON.stringify(fishing, null, 2) + ';\n';
 fs.writeFileSync(path.join(CONTENT, 'fishing.js'), fishingJs, 'utf8');
+
+// 1c. approach.js：逼近引擎真相源，供 file:// 直接加载
+let approachJs = HEADER + 'window.MRMATH_APPROACH = ' + JSON.stringify(approach, null, 2) + ';\n';
+fs.writeFileSync(path.join(CONTENT, 'approach.js'), approachJs, 'utf8');
 
 // 2. 按课程分组生成 courses-<id>.js
 const nonSeed = concepts.filter(c => !seedIds.has(c.id));
@@ -93,6 +98,7 @@ fs.writeFileSync(INDEX, html.replace(pattern, block), 'utf8');
 
 console.log('生成 concepts.js（元数据 ' + META_KEYS.length + ' 项 + 种子 ' + seeds.length + ' 概念）');
 console.log('生成 fishing.js（' + fishing.fish.length + ' 种鱼 / 偶遇点）');
+console.log('生成 approach.js（' + approach.challenges.length + ' 个逼近关卡 / ' + approach.modes.length + ' 种模式）');
 console.log('生成课程文件 ' + generated.size + ' 个，概念 ' + nonSeed.length + ' 个');
 console.log('清理旧文件 ' + removed + ' 个；index.html 脚本列表已同步');
 console.log('下一步：npm run validate');

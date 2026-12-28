@@ -33,6 +33,7 @@ const concepts = readJson('concepts.json') || [];
 const seedIds = readJson('seed-ids.json') || [];
 const jsonUser = readJson('user-concepts.json') || [];
 const fishing = readJson('fishing.json');
+const approach = readJson('approach.json');
 
 for (const key of META_KEYS) if (!(key in meta)) fail('meta.json 缺少: ' + key);
 
@@ -50,6 +51,22 @@ if (fishing) {
       if (!f[k]) fail('钓鱼偶遇点 ' + f.id + ' 缺少字段: ' + k);
     }
     if (!(f.weight > 0)) fail('钓鱼偶遇点 ' + f.id + ' 权重无效: ' + f.weight);
+  }
+}
+
+// 逼近引擎真相源校验
+if (approach) {
+  const modeIds = new Set((approach.modes || []).map(m => m.id));
+  const aids = (approach.challenges || []).map(c => c.id);
+  const adup = [...new Set(aids.filter((id, i) => aids.indexOf(id) !== i))];
+  if (adup.length) fail('逼近关卡重复 ID: ' + adup.join(', '));
+  for (const ch of (approach.challenges || [])) {
+    if (!ch.conceptId || !ids.includes(ch.conceptId)) fail('逼近关卡 ' + ch.id + ' 指向不存在的概念: ' + ch.conceptId);
+    if (!modeIds.has(ch.mode)) fail('逼近关卡 ' + ch.id + ' 未知模式: ' + ch.mode);
+    for (const k of ['title_zh', 'title_en', 'formula', 'targetLabel', 'wonder_zh', 'wonder_en', 'hint_zh', 'hint_en', 'color', 'kind']) {
+      if (!ch[k]) fail('逼近关卡 ' + ch.id + ' 缺少字段: ' + k);
+    }
+    if (typeof ch.target !== 'number' || !isFinite(ch.target)) fail('逼近关卡 ' + ch.id + ' 目标真值无效: ' + ch.target);
   }
 }
 if (duplicates.length) fail('重复概念 ID: ' + duplicates.join(', '));
@@ -105,6 +122,9 @@ if (JSON.stringify(W.MRMATH_USER_CONCEPTS || []) !== JSON.stringify(jsonUser)) {
 if (fishing && JSON.stringify(W.MRMATH_FISHING) !== JSON.stringify(fishing)) {
   fail('钓鱼真相源的 JS 与 JSON 两份不一致');
 }
+if (approach && JSON.stringify(W.MRMATH_APPROACH) !== JSON.stringify(approach)) {
+  fail('逼近引擎真相源的 JS 与 JSON 两份不一致');
+}
 
 // 3. index.html 生成脚本区
 const html = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
@@ -140,6 +160,7 @@ const diagramVariants = Object.values(diagrams).reduce((n, v) =>
 console.log('行业透镜       : ' + lenses.size);
 console.log('配图键 / 变体  : ' + Object.keys(diagrams).length + ' / ' + diagramVariants);
 console.log('钓鱼偶遇点    : ' + (fishing ? fishing.fish.length : '缺失'));
+console.log('逼近引擎关卡  : ' + (approach ? approach.challenges.length + ' / ' + approach.modes.length + ' 模式' : '缺失'));
 console.log('各域概念数    : ' + JSON.stringify(bySubject));
 
 if (warnings.length) {
